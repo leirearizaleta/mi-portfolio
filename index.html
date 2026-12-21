@@ -418,7 +418,7 @@ body{background:var(--paper)}
   <nav aria-label="Navegación principal"><a href="#inicio">Inicio</a><a href="#que-hago">Acerca de mí</a><a href="#contacto">Contacto</a></nav>
 </header>
 <section class="hero-section" aria-label="Presentación">
-  <div class="hero-copy"><h1>Marketing &amp;<br>Communication<br>Specialist</h1><a class="hero-button" href="#que-hago">Sobre mí <span>⟶</span></a></div>
+  <div class="hero-copy"><h1>Marketing &amp;<br>Communication<br><em>Specialist</em></h1><div class="hero-actions"><a class="hero-button" href="#que-hago">Sobre mi <span>→</span></a><button class="hero-button library-hero-button" type="button">Biblioteca de contenidos <span>→</span></button></div></div>
   <div class="hero-visual"><img src="https://static.wixstatic.com/media/0b0e5b_33aa110f27384347a38ffc3fee88c4ab~mv2.png" alt="Leire Arizaleta" class="hero-person" loading="eager" decoding="async" referrerpolicy="strict-origin-when-cross-origin"></div>
 </section>
 <section class="leire-skills" id="que-hago">
@@ -426,7 +426,7 @@ body{background:var(--paper)}
 
     <div class="skills-top">
       <div class="about-intro-block">
-        <span class="skills-eyebrow">SOBRE MÍ</span>
+        <span class="skills-eyebrow">Sobre <em>mi</em></span>
         <p class="skills-intro about-copy">
           Soy graduada en Comunicación Audiovisual y he completado un máster en Dirección de Marketing en ESIC. A lo largo de mi trayectoria he trabajado en equipos y proyectos de comunicación en organizaciones como Foro NESI, Carmon Inversiones, NTT DATA y Smart Media Solutions, donde he participado en iniciativas para clientes de distintos sectores. Mi experiencia combina estrategia y gestión de redes sociales, creación de contenido audiovisual, comunicación corporativa, eventos y gestión web. Me gusta conectar ideas y personas a través de una comunicación cuidada, creativa y con objetivos claros.
         </p>
@@ -1168,6 +1168,72 @@ body{background:var(--paper)}
 })();
 </script>
 
+
+
+<style id="content-library-v61">
+#biblioteca{padding:90px max(5vw,28px) 100px;background:linear-gradient(180deg,#fbf8f6 0%,#f7efef 100%);color:#352a2f;scroll-margin-top:90px}
+#biblioteca .library-inner{max-width:1220px;margin:auto}
+#biblioteca .library-header{max-width:800px;margin:0 auto 48px;text-align:center}
+#biblioteca .library-eyebrow{font-size:9px;letter-spacing:2.5px;font-weight:bold;color:#c78294}
+#biblioteca .library-header h2{font:400 clamp(38px,5vw,58px)/1.08 Georgia,serif;letter-spacing:-1.3px;margin:16px 0;color:#352a2f}
+#biblioteca .library-header h2 em{font-weight:400;color:#c78294}
+#biblioteca .library-header>p{max-width:710px;margin:0 auto;color:#766970;font-size:12px;line-height:1.9}
+#biblioteca .library-count{display:inline-flex;align-items:center;gap:12px;margin-top:24px;padding:10px 18px;border:1px solid rgba(199,130,148,.25);border-radius:40px;background:rgba(255,255,255,.55);color:#8e6975;font-size:9px;letter-spacing:.7px}
+#biblioteca .library-count strong{font:italic 24px Georgia,serif;color:#c78294}
+#biblioteca .library-toolbar{display:flex;justify-content:space-between;align-items:center;gap:18px;margin:0 0 25px;padding-bottom:15px;border-bottom:1px solid rgba(167,125,137,.2)}
+#biblioteca .library-filters{display:flex;gap:8px;flex-wrap:wrap}
+#biblioteca .library-filter{border:1px solid rgba(167,125,137,.28);background:rgba(255,255,255,.55);color:#806c73;border-radius:30px;padding:9px 14px;font:inherit;font-size:9px;letter-spacing:.5px;cursor:pointer;transition:all .2s}
+#biblioteca .library-filter:hover,#biblioteca .library-filter.is-active{background:#c78294;border-color:#c78294;color:#fff}
+#biblioteca .library-hint{font-size:8px;letter-spacing:1.4px;color:#a38b92;white-space:nowrap}
+#biblioteca .library-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+#biblioteca .library-card[hidden]{display:none!important}
+#biblioteca .library-card{min-width:0;display:flex;flex-direction:column;background:rgba(255,255,255,.72);border:1px solid rgba(187,151,160,.2);color:inherit;text-decoration:none;transition:transform .25s,box-shadow .25s;overflow:hidden}
+#biblioteca a.library-card:hover{transform:translateY(-5px);box-shadow:0 15px 32px rgba(88,58,68,.10)}
+#biblioteca .library-image{height:245px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#eee4e6}
+#biblioteca .library-image img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+#biblioteca .library-card:hover .library-image img{transform:scale(1.035)}
+#biblioteca .library-image.library-web-image{background:transparent;height:245px}
+#biblioteca .library-image.library-web-image img{object-fit:contain;mix-blend-mode:multiply;padding:8px}
+#biblioteca .library-play{position:absolute;right:15px;bottom:15px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.9);color:#c78294;font-size:12px;box-shadow:0 3px 12px rgba(0,0,0,.1)}
+#biblioteca .library-card-copy{padding:18px 19px 20px;display:flex;flex-direction:column;flex:1;align-items:flex-start}
+#biblioteca .library-card-copy>span{font-size:8px;letter-spacing:1.5px;color:#a36f7e;font-weight:bold}
+#biblioteca .library-card-copy h3{font:400 23px/1.18 Georgia,serif;color:#49383f;margin:10px 0 8px}
+#biblioteca .library-card-copy p{font-size:10px;line-height:1.75;color:#766970;margin:0 0 16px}
+#biblioteca .library-card-copy b{font-size:8px;letter-spacing:1px;color:#a36f7e;margin-top:auto}
+#biblioteca .library-placeholder{height:245px;padding:25px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:12px;background:radial-gradient(circle at 85% 20%,rgba(255,255,255,.8),transparent 30%),linear-gradient(135deg,#f1e4e6,#e9d8df 55%,#f4e9e4);color:#765c66}
+#biblioteca .library-placeholder>span{font-size:8px;letter-spacing:1.7px;font-weight:bold;color:#a36f7e}
+#biblioteca .library-placeholder strong{font:italic 29px/1.1 Georgia,serif;color:#49383f}
+#biblioteca .library-placeholder small{font-size:10px;line-height:1.7;max-width:260px;color:#806c73}
+#biblioteca .library-placeholder i{font-style:normal;font-size:7px;letter-spacing:1.2px;border-top:1px solid rgba(163,111,126,.3);padding-top:10px;width:100%;color:#a36f7e}
+#biblioteca .library-note{max-width:760px;margin:30px auto 0;text-align:center;font-size:10px;line-height:1.8;color:#9a858c}
+@media(max-width:900px){#biblioteca .library-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){#biblioteca{padding:65px 18px 75px}#biblioteca .library-toolbar{align-items:flex-start;flex-direction:column}#biblioteca .library-grid{grid-template-columns:1fr;gap:17px}#biblioteca .library-image,#biblioteca .library-image.library-web-image,#biblioteca .library-placeholder{height:230px}#biblioteca .library-card-copy h3{font-size:22px}#biblioteca .library-hint{display:none}}
+</style>
+<script id="content-library-filters-v64">
+document.addEventListener('DOMContentLoaded',()=>{
+  const root=document.getElementById('biblioteca');
+  if(!root || root.dataset.filtersReady==='true') return;
+  root.dataset.filtersReady='true';
+  const buttons=[...root.querySelectorAll('.library-filter')];
+  const cards=[...root.querySelectorAll('.library-card')];
+  const applyFilter=(filter)=>{
+    buttons.forEach(btn=>{
+      const active=btn.dataset.filter===filter;
+      btn.classList.toggle('is-active',active);
+      btn.setAttribute('aria-pressed',String(active));
+    });
+    cards.forEach(card=>{
+      const categories=(card.dataset.category||'').trim().split(/\s+/).filter(Boolean);
+      const visible=filter==='all'||categories.includes(filter);
+      card.hidden=!visible;
+      card.setAttribute('aria-hidden',String(!visible));
+    });
+  };
+  buttons.forEach(btn=>btn.addEventListener('click',()=>applyFilter(btn.dataset.filter||'all')));
+  applyFilter('all');
+});
+</script>
+
 <section class="toolbox-section" id="herramientas">
   <div class="toolbox-layout">
     <div class="toolbox-heading"><span>MI CAJA DE HERRAMIENTAS</span><h2>Las herramientas que dan forma a las ideas.</h2><p>Pasa el cursor por la caja o tócala para descubrir con qué trabajo.</p></div>
@@ -1190,7 +1256,7 @@ body{background:var(--paper)}
           <span class="experience-eyebrow">TRAYECTORIA PROFESIONAL · 2026</span>
           <h2>Mi <em>experiencia.</em></h2>
         </div>
-        <p class="experience-intro">Cada proyecto, cada equipo y cada reto me han permitido seguir creciendo en el mundo de la comunicación y el marketing.</p>
+        <p class="experience-intro">Desliza para descubrir mi experiencia y haz clic para profundizar en cada proyecto.</p>
       </header>
 
       <div class="experience-navigation">
@@ -1297,7 +1363,6 @@ body{background:var(--paper)}
         <p>Una selección de clientes y proyectos gestionados desde la agencia.</p>
       </div>
       <div class="smart-client-carousel" aria-label="Carrusel de clientes">
-        <button class="smart-client-arrow smart-prev" type="button" aria-label="Clientes anteriores">←</button>
         <div class="smart-client-window">
           <div class="smart-client-track">
             <article class="smart-client-card"><div class="smart-client-logo"><img src="https://static.wixstatic.com/media/0b0e5b_a82d96365cec4dd68c6b291d1077637c~mv2.png" alt="I+A"></div><h3>I+A</h3><span>Redes sociales · Web · Formación · Eventos</span></article>
@@ -1308,9 +1373,7 @@ body{background:var(--paper)}
             <article class="smart-client-card"><div class="smart-client-logo"><img src="https://static.wixstatic.com/media/0b0e5b_8a7dfdde1c884cae8ad0078888dc3111~mv2.png" alt="AEDEMO"></div><h3>AEDEMO</h3><span>Eventos · Comunicación</span></article>
           </div>
         </div>
-        <button class="smart-client-arrow smart-next" type="button" aria-label="Clientes siguientes">→</button>
       </div>
-      <div class="smart-client-dots" aria-label="Paginación del carrusel"></div>
     </section>
 
     <section class="smart-work-section">
@@ -1320,40 +1383,34 @@ body{background:var(--paper)}
         <p>Una pequeña muestra de los proyectos y responsabilidades desarrollados en cada cuenta. <strong>Haz clic en I+A para descubrir más detalles y ver una selección de mi trabajo.</strong></p>
       </div>
       <div class="smart-work-grid">
-        <article class="smart-work-card ia-work-trigger" role="button" tabindex="0" aria-label="Haz clic para ver más sobre mi trabajo con I+A">
-          <span class="smart-work-number">01 / I+A</span><h3>Comunicación y gestión integral</h3>
+        <article class="smart-work-card ia-work-trigger" role="button" tabindex="0" aria-label="Haz clic para ver más sobre mi trabajo con I+A"><h3>Comunicación y gestión integral</h3>
           <p>Apoyo en la comunicación de cursos y actividades formativas: presentación de programas, adaptación de contenidos para web y redes sociales, y difusión de convocatorias y novedades.</p>
           <div class="smart-tags"><span>RRSS</span><span>Web</span><span>Copywriting</span></div>
           <div class="smart-work-visual"><span>FORMACIÓN</span><b>Ideas que<br>se comparten.</b></div>
           <span class="ia-more-link">HAZ CLIC PARA VER MÁS <span aria-hidden="true">↗</span></span>
         </article>
-        <article class="smart-work-card">
-          <span class="smart-work-number">02 / AIMC</span><h3>Investigación y estudios</h3>
+        <article class="smart-work-card"><h3>Comunicación y difusión</h3>
           <p>Difusión de estudios e iniciativas del sector mediante la gestión de redes sociales, la comunicación de novedades y la elaboración y lanzamiento de notas de prensa.</p>
           <div class="smart-tags"><span>Difusión</span><span>RRSS</span><span>Comunicación</span><span>Notas de prensa</span></div>
           <div class="smart-work-visual visual-lilac"><span>INVESTIGACIÓN</span><b>Datos que<br>cuentan historias.</b></div>
         </article>
-        <article class="smart-work-card">
-          <span class="smart-work-number">03 / ODEC</span><h3>Datos y tecnología</h3>
+        <article class="smart-work-card"><h3>Comunicación</h3>
           <p>Creación y planificación de contenidos para comunicar servicios, proyectos y novedades, acercando soluciones de investigación y análisis a diferentes públicos.</p>
           <div class="smart-tags"><span>Contenido</span><span>LinkedIn</span><span>Comunicación</span></div>
           <div class="smart-work-visual visual-blue"><span>DATA PARTNER</span><b>La información<br>en movimiento.</b></div>
         </article>
-        <article class="smart-work-card">
-          <span class="smart-work-number">04 / VOCENTO</span><h3>Clipping de prensa</h3>
+        <article class="smart-work-card"><h3>Clipping de prensa</h3>
           <p>Recopilación y seguimiento de las apariciones de la marca en medios de comunicación. Reuníamos las publicaciones y noticias en las que se mencionaba al cliente y organizábamos los recortes de prensa para facilitar su consulta y seguimiento.</p>
           <div class="smart-tags"><span>Seguimiento de medios</span><span>Recopilación</span><span>Clipping</span></div>
           <div class="smart-work-visual visual-peach"><span>PRENSA</span><b>La actualidad<br>en seguimiento.</b></div>
           <p class="smart-privacy-note">Información no ampliable por motivos de privacidad del cliente.</p>
         </article>
-        <article class="smart-work-card">
-          <span class="smart-work-number">05 / ARI</span><h3>Comunicación sectorial</h3>
+        <article class="smart-work-card"><h3>Comunicación y eventos</h3>
           <p>Espacio reservado para incorporar publicaciones, campañas o acciones de comunicación vinculadas a la asociación.</p>
           <div class="smart-tags"><span>RRSS</span><span>Contenidos</span></div>
           <div class="smart-work-visual visual-pink"><span>REVISTAS</span><b>Historias que<br>inspiran.</b></div>
         </article>
-        <article class="smart-work-card">
-          <span class="smart-work-number">06 / AEDEMO</span><h3>Comunicación y eventos</h3>
+        <article class="smart-work-card"><h3>Comunicación y eventos</h3>
           <p>Apoyo en la comunicación y difusión de eventos y actividades, preparando contenidos y materiales informativos para dar visibilidad a los encuentros y acercarlos a su comunidad profesional.</p>
           <div class="smart-tags"><span>Comunicación</span><span>Eventos</span><span>Difusión</span></div>
           <div class="smart-work-visual visual-gold"><span>COMUNIDAD</span><b>Compartir<br>conocimiento.</b></div>
@@ -1389,6 +1446,16 @@ body{background:var(--paper)}
         <article class="ia-work-card"><span class="num">07 · COMUNICACIÓN CORPORATIVA</span><h3>Comunicaciones puntuales</h3><p>Desarrollo y difusión de comunicaciones específicas de la asociación, como anuncios, convocatorias y contenidos relacionados con sus premios y reconocimientos.</p></article>
       </div>
     </section>
+
+<section class="library-intro-home" id="biblioteca-intro">
+  <div class="library-intro-inner">
+    <span class="library-eyebrow">UN RECORRIDO POR MIS PROYECTOS</span>
+    <h2>Biblioteca de <em>contenidos.</em></h2>
+    <p>Un espacio para descubrir de un vistazo campañas, vídeos, piezas digitales y eventos en los que he participado. He reunido aquí una selección de trabajos para que puedas explorar los contenidos de forma rápida y visual.</p>
+    <button class="library-open-button" type="button">Explorar la biblioteca <span aria-hidden="true">↗</span></button>
+  </div>
+</section>
+
     <div class="ia-end"><span>SMART MEDIA SOLUTIONS · CLIENTE I+A</span><button class="ia-back" type="button">← VOLVER A SMART MEDIA SOLUTIONS</button></div>
   </section>
 
@@ -2093,6 +2160,106 @@ body{background:var(--paper)}
     <div class="smart-end"><span>COMUNICACIÓN · MARKETING · EVENTOS</span><button class="events-back" type="button">← VOLVER A SMART MEDIA SOLUTIONS</button></div>
   </section>
 
+<section class="content-library" id="biblioteca" aria-label="Biblioteca multimedia de contenidos">
+  <div class="library-inner">
+    <button class="library-back-button" type="button">← VOLVER AL PORTFOLIO</button>
+    <header class="library-header">
+      <span class="library-eyebrow">UN RECORRIDO POR MIS PROYECTOS</span>
+      <h2>Biblioteca de <em>contenidos.</em></h2>
+      <p>Una selección visual de campañas, piezas audiovisuales, materiales digitales y eventos en los que he participado. Explora por formato o descubre todo el contenido de un vistazo.</p>
+      <div class="library-count"><strong>19+</strong><span>piezas y proyectos para explorar</span></div>
+    </header>
+    <div class="library-toolbar">
+      <div class="library-filters" role="group" aria-label="Filtrar contenidos">
+        <button class="library-filter is-active" type="button" data-filter="all" aria-pressed="true">Todo</button>
+        <button class="library-filter" type="button" data-filter="audiovisual" aria-pressed="false">Audiovisual</button>
+        <button class="library-filter" type="button" data-filter="web" aria-pressed="false">Web</button>
+        <button class="library-filter" type="button" data-filter="email" aria-pressed="false">Email</button>
+        <button class="library-filter" type="button" data-filter="eventos" aria-pressed="false">Eventos</button>
+      </div>
+      <span class="library-hint">PULSA EN UNA PIEZA PARA VERLA</span>
+    </div>
+    <div class="library-grid" id="libraryGrid">
+      <a class="library-card library-media" data-category="audiovisual" href="https://www.instagram.com/reels/Db6TAwOCN2g/" target="_blank" rel="noopener noreferrer">
+        <div class="library-image"><img src="https://static.wixstatic.com/media/0b0e5b_f0c71d31ff9446469da7540f34b9cff7~mv2.png" alt="Creatividad de la campaña Más investigación, más vida" loading="lazy"><span class="library-play">▶</span></div>
+        <div class="library-card-copy"><span>NTT DATA · TEAMING · REEL</span><h3>Más investigación, más vida</h3><p>42.892 visualizaciones · 2.267 interacciones · 84 seguidores</p><b>VER CONTENIDO ↗</b></div>
+      </a>
+      <a class="library-card library-media" data-category="audiovisual" href="https://www.instagram.com/reels/DdRhZnwoKp4/" target="_blank" rel="noopener noreferrer">
+        <div class="library-image"><img src="https://static.wixstatic.com/media/0b0e5b_902d173945d14ff787916c660ebe6053~mv2.png" alt="Creatividad de La historia de Leo" loading="lazy"><span class="library-play">▶</span></div>
+        <div class="library-card-copy"><span>NTT DATA · TEAMING · REEL</span><h3>La historia de Leo</h3><p>61.930 visualizaciones · 2.589 interacciones · 100 seguidores · +100 donantes</p><b>VER CONTENIDO ↗</b></div>
+      </a>
+      <a class="library-card library-media" data-category="audiovisual" href="https://www.instagram.com/reels/DZdHhw4gid4/" target="_blank" rel="noopener noreferrer">
+        <div class="library-image"><img src="https://static.wixstatic.com/media/0b0e5b_8c9d499294b34638a6ab00eed480f618~mv2.png" alt="Creatividad de Historias que cambian vidas" loading="lazy"><span class="library-play">▶</span></div>
+        <div class="library-card-copy"><span>NTT DATA · TEAMING · REEL</span><h3>Historias que cambian vidas</h3><p>102.066 visualizaciones · 5.658 interacciones · 185 seguidores</p><b>VER CONTENIDO ↗</b></div>
+      </a>
+      <article class="library-card library-media" data-category="audiovisual">
+        <div class="library-image"><img src="https://static.wixstatic.com/media/0b0e5b_2a6ea7edef714451a557a0823a5d4649~mv2.png" alt="Pieza audiovisual Descúbrelo mañana" loading="lazy"></div>
+        <div class="library-card-copy"><span>NTT DATA · TEAMING · CAMPAÑA</span><h3>Descúbrelo mañana</h3><p>Pieza de comunicación y contenido para redes sociales.</p><b>PIEZA DE CAMPAÑA</b></div>
+      </article>
+      <article class="library-card library-media" data-category="audiovisual">
+        <div class="library-image"><img src="https://static.wixstatic.com/media/0b0e5b_cf97463ed4f54dfdb3146ad65376bb95~mv2.png" alt="Pieza Juntos cambiamos vidas" loading="lazy"></div>
+        <div class="library-card-copy"><span>NTT DATA · TEAMING · CAMPAÑA</span><h3>Juntos cambiamos vidas</h3><p>Pieza de comunicación vinculada a las iniciativas de Teaming.</p><b>PIEZA DE CAMPAÑA</b></div>
+      </article>
+      <article class="library-card library-media" data-category="audiovisual">
+        <div class="library-image"><img src="https://static.wixstatic.com/media/0b0e5b_fcdd7fad4ed142fa9a67d168fbaebddb~mv2.png" alt="Contenido audiovisual de Teaming" loading="lazy"></div>
+        <div class="library-card-copy"><span>NTT DATA · TEAMING · AUDIOVISUAL</span><h3>Contenido audiovisual de Teaming</h3><p>Otra de las piezas desarrolladas para los canales digitales.</p><b>PIEZA AUDIOVISUAL</b></div>
+      </article>
+      <a class="library-card library-media" data-category="audiovisual" href="https://www.instagram.com/reel/DaiGgvribOA/?utm_source=ig_web_copy_link&evlk=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==" target="_blank" rel="noopener noreferrer">
+        <div class="library-image"><img src="https://static.wixstatic.com/media/0b0e5b_6527240e5b3e4b38b77823d40e5dac53~mv2.jpg" alt="Pieza audiovisual de Teaming 1" loading="lazy"><span class="library-play">▶</span></div>
+        <div class="library-card-copy"><span>NTT DATA · TEAMING · REEL</span><h3>Crow, en busca de un hogar</h3><p>Pieza audiovisual y contenido para redes sociales.</p><b>VER CONTENIDO ↗</b></div>
+      </a>
+      <a class="library-card library-media" data-category="audiovisual" href="https://www.instagram.com/reel/Db8O1q5Cpeh/?utm_source=ig_web_copy_link&avpt=MzRlODBiNWFlZA==" target="_blank" rel="noopener noreferrer">
+        <div class="library-image"><img src="https://static.wixstatic.com/media/0b0e5b_00c3cd5179484de291668348b1f2d218~mv2.jpg" alt="Pieza audiovisual de Teaming 2" loading="lazy"><span class="library-play">▶</span></div>
+        <div class="library-card-copy"><span>NTT DATA · TEAMING · REEL</span><h3>Cuidados que cambian vidas</h3><p>Pieza audiovisual y contenido para redes sociales.</p><b>VER CONTENIDO ↗</b></div>
+      </a>
+      <a class="library-card library-media" data-category="audiovisual" href="https://www.instagram.com/reel/DeSAay7gnJP/?utm_source=ig_web_copy_link&bqrl=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==" target="_blank" rel="noopener noreferrer">
+        <div class="library-image"><img src="https://static.wixstatic.com/media/0b0e5b_4ac8d270177141519c5539854afeda07~mv2.jpg" alt="Pieza audiovisual de Teaming 3" loading="lazy"><span class="library-play">▶</span></div>
+        <div class="library-card-copy"><span>NTT DATA · TEAMING · REEL</span><h3>El caso Arcoíris</h3><p>Pieza audiovisual y contenido para redes sociales.</p><b>VER CONTENIDO ↗</b></div>
+      </a>
+      <a class="library-card library-media" data-category="audiovisual" href="https://www.instagram.com/reel/DakrmcQjlKc/?utm_source=ig_web_copy_link&cnvx=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==" target="_blank" rel="noopener noreferrer">
+        <div class="library-image"><img src="https://static.wixstatic.com/media/0b0e5b_f36bf89de864460c8bee25eb8e301f4b~mv2.jpg" alt="Pieza audiovisual de Teaming 4" loading="lazy"><span class="library-play">▶</span></div>
+        <div class="library-card-copy"><span>NTT DATA · TEAMING · REEL</span><h3>La importancia de una biblioteca</h3><p>Pieza audiovisual y contenido para redes sociales.</p><b>VER CONTENIDO ↗</b></div>
+      </a>
+      <a class="library-card library-media" data-category="audiovisual" href="https://www.instagram.com/reel/DZvM6CRE1br/?utm_source=ig_web_copy_link&hvrq=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==" target="_blank" rel="noopener noreferrer">
+        <div class="library-image"><img src="https://static.wixstatic.com/media/0b0e5b_1c7baa845c94456ea215fb023d16ccf3~mv2.png" alt="Jorge suma logros con Teaming" loading="lazy"><span class="library-play">▶</span></div>
+        <div class="library-card-copy"><span>NTT DATA · TEAMING · REEL</span><h3>Jorge sigue sumando logros</h3><p>Pieza audiovisual y contenido para redes sociales.</p><b>VER CONTENIDO ↗</b></div>
+      </a>
+      <a class="library-card library-media" data-category="audiovisual" href="https://www.instagram.com/reel/DYwzvhpDw2r/?utm_source=ig_web_copy_link&bqrl=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==" target="_blank" rel="noopener noreferrer">
+        <div class="library-image"><img src="https://static.wixstatic.com/media/0b0e5b_f1d333ec74fd4e559037d04361e9f64a~mv2.png" alt="Historia solidaria de Mateo" loading="lazy"><span class="library-play">▶</span></div>
+        <div class="library-card-copy"><span>NTT DATA · TEAMING · REEL</span><h3>La historia de Mateo</h3><p>Pieza audiovisual y contenido para redes sociales.</p><b>VER CONTENIDO ↗</b></div>
+      </a>
+      <a class="library-card library-media" data-category="web" href="https://nesi.es/" target="_blank" rel="noopener noreferrer">
+        <div class="library-image library-web-image"><img src="https://static.wixstatic.com/media/0b0e5b_cb25629f716d49feacb6e3e9fda38d9b~mv2.png" alt="Mockup de ordenador con la web de Foro NESI" loading="lazy"></div>
+        <div class="library-card-copy"><span>FORO NESI · GESTIÓN WEB</span><h3>Gestión y actualización web</h3><p>Actualización visual y de contenidos en WordPress.</p><b>VISITAR WEB ↗</b></div>
+      </a>
+      <a class="library-card library-media" data-category="web email campanas" href="https://ia-espana.org/" target="_blank" rel="noopener noreferrer">
+        <div class="library-image library-web-image"><img src="https://static.wixstatic.com/media/0b0e5b_43be39bdc6984c35bdd6cd9474ccbb50~mv2.png" alt="Mockup de boletín de Insights & Analytics España" loading="lazy"></div>
+        <div class="library-card-copy"><span>I+A · WEB Y EMAIL</span><h3>Insights &amp; Analytics España</h3><p>Gestión de contenidos web y materiales de comunicación de la asociación.</p><b>VISITAR WEB ↗</b></div>
+      </a>
+      <article class="library-card library-media" data-category="eventos">
+        <div class="library-placeholder"><span>EVENTO · CARMON INVERSIONES</span><strong>Carmon Summit</strong><small>Aquí irían fotografías del evento, materiales de difusión y contenido creado in situ.</small><i>ESPACIO PARA CONTENIDOS</i></div>
+        <div class="library-card-copy"><span>EVENTOS · GESTIÓN INTEGRAL</span><h3>Carmon Summit</h3><p>Organización, espacios, proveedores, presupuestos, inscripciones y KPIs.</p><b>CONTENIDO PENDIENTE DE INCORPORAR</b></div>
+      </article>
+      <article class="library-card library-media" data-category="eventos">
+        <div class="library-placeholder"><span>EVENTO · I+A</span><strong>El Encuentro</strong><small>Aquí irían las creatividades de reserva de fecha, ponentes y fotografías del encuentro.</small><i>ESPACIO PARA CONTENIDOS</i></div>
+        <div class="library-card-copy"><span>SMART MEDIA SOLUTIONS · EVENTOS</span><h3>El Encuentro</h3><p>Comunicación, difusión y creación de contenido durante el evento.</p><b>CONTENIDO PENDIENTE DE INCORPORAR</b></div>
+      </article>
+      <article class="library-card library-media" data-category="eventos">
+        <div class="library-placeholder"><span>EVENTO · BARCELONA</span><strong>Investigación en Femenino</strong><small>Aquí irían las piezas de comunicación, fotografías y contenidos del encuentro.</small><i>ESPACIO PARA CONTENIDOS</i></div>
+        <div class="library-card-copy"><span>SMART MEDIA SOLUTIONS · EVENTOS</span><h3>Investigación en Femenino</h3><p>Comunicación y difusión de la primera edición en Barcelona.</p><b>CONTENIDO PENDIENTE DE INCORPORAR</b></div>
+      </article>
+      <article class="library-card library-media" data-category="eventos">
+        <div class="library-placeholder"><span>EVENTOS · ARI</span><strong>Asociación de Revistas</strong><small>Aquí irían los materiales de comunicación y difusión de los encuentros.</small><i>ESPACIO PARA CONTENIDOS</i></div>
+        <div class="library-card-copy"><span>ARI · COMUNICACIÓN</span><h3>Eventos ARI</h3><p>Materiales y acciones de comunicación para los eventos de la asociación.</p><b>CONTENIDO PENDIENTE DE INCORPORAR</b></div>
+      </article>
+      <article class="library-card library-media" data-category="eventos">
+        <div class="library-placeholder"><span>EVENTO · SMART MEDIA SOLUTIONS</span><strong>Next Media</strong><small>Aquí irían fotografías, materiales de producción y comunicación del evento.</small><i>ESPACIO PARA CONTENIDOS</i></div>
+        <div class="library-card-copy"><span>SMART MEDIA SOLUTIONS · EVENTOS</span><h3>Next Media</h3><p>Participación integral en espacios, proveedores, organización y producción.</p><b>CONTENIDO PENDIENTE DE INCORPORAR</b></div>
+      </article>
+    </div>
+    <p class="library-note">La biblioteca reúne los materiales que ya están incorporados al portfolio. Los espacios señalados quedan reservados para añadir fotografías y piezas de los proyectos cuando estén disponibles.</p>
+  </div>
+</section>
 <section class="contact-section" id="contacto">
  <div class="contact-inner">
   <div class="contact-copy"><span class="contact-eyebrow">¿LO HACEMOS REALIDAD?</span><h2>¿Tienes un proyecto<br>en mente?</h2><h3>¡Hablemos!</h3><p>Si tienes una idea, una propuesta o simplemente quieres saludar, estaré encantada de escucharte.</p>
@@ -2135,35 +2302,7 @@ const root=document.querySelector('#portfolioExperience');if(root){const detail=
      home.scrollIntoView({behavior:'smooth'});
    }));
  }
- const track=root.querySelector('.smart-client-track');
- const cards=[...root.querySelectorAll('.smart-client-card')];
- const prev=root.querySelector('.smart-prev');
- const next=root.querySelector('.smart-next');
- const dots=root.querySelector('.smart-client-dots');
- if(track && cards.length && prev && next && dots){
-   let index=0;
-   const perView=()=>window.innerWidth<=480?1:(window.innerWidth<=760?2:4);
-   const max=()=>Math.max(0,cards.length-perView());
-   const render=()=>{
-     index=Math.max(0,Math.min(index,max()));
-     const gap=parseFloat(getComputedStyle(track).gap)||18;
-     const distance=cards[0].getBoundingClientRect().width+gap;
-     track.style.transform=`translateX(-${index*distance}px)`;
-     prev.disabled=index===0; next.disabled=index===max();
-     dots.innerHTML='';
-     for(let i=0;i<=max();i++){
-       const dot=document.createElement('button');
-       dot.type='button';dot.setAttribute('aria-label',`Ver grupo ${i+1}`);
-       dot.classList.toggle('active',i===index);
-       dot.addEventListener('click',()=>{index=i;render()});
-       dots.appendChild(dot);
-     }
-   };
-   prev.addEventListener('click',()=>{index--;render()});
-   next.addEventListener('click',()=>{index++;render()});
-   window.addEventListener('resize',render);
-   render();
- }
+ /* Clientes Smart: visualización completa, sin carrusel ni controles */
 })();
 </script>
 
@@ -2721,10 +2860,16 @@ body:not(.project-open)::before{
  background-image:url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%201440%20900%27%20preserveAspectRatio=%27xMidYMid%20slice%27%3E%3Cg%20fill=%27none%27%20stroke=%27%23c78294%27%20stroke-width=%271.8%27%20stroke-linecap=%27round%27%20stroke-dasharray=%270.1%207%27%20opacity=%27.9%27%3E%3Cpath%20d=%22M-100%20-80%20C%2080%20-185,%20190%2035,%20390%20-72%20S%20700%20-205,%20900%20-76%20S%201210%2045,%201540%20-85%22/%3E%3Cpath%20d=%22M-100%20-46%20C%2080%20-139,%20190%2059,%20390%20-38%20S%20700%20-157,%20900%20-42%20S%201210%2064,%201540%20-51%22/%3E%3Cpath%20d=%22M-100%20-12%20C%2080%20-93,%20190%2083,%20390%20-4%20S%20700%20-109,%20900%20-8%20S%201210%2083,%201540%20-17%22/%3E%3Cpath%20d=%22M-100%2022%20C%2080%20-47,%20190%20107,%20390%2030%20S%20700%20-61,%20900%2026%20S%201210%20102,%201540%2017%22/%3E%3Cpath%20d=%22M-100%2056%20C%2080%20-1,%20190%20131,%20390%2064%20S%20700%20-13,%20900%2060%20S%201210%20181,%201540%2051%22/%3E%3Cpath%20d=%22M-100%2090%20C%2080%20-15,%20190%20155,%20390%2098%20S%20700%2035,%20900%2094%20S%201210%20200,%201540%2085%22/%3E%3Cpath%20d=%22M-100%20124%20C%2080%2031,%20190%20179,%20390%20132%20S%20700%20-1,%20900%20128%20S%201210%20219,%201540%20119%22/%3E%3Cpath%20d=%22M-100%20158%20C%2080%2077,%20190%20273,%20390%20166%20S%20700%2047,%20900%20162%20S%201210%20238,%201540%20153%22/%3E%3Cpath%20d=%22M-100%20192%20C%2080%20123,%20190%20297,%20390%20200%20S%20700%2095,%20900%20196%20S%201210%20317,%201540%20187%22/%3E%3Cpath%20d=%22M-100%20226%20C%2080%20169,%20190%20321,%20390%20234%20S%20700%20143,%20900%20230%20S%201210%20336,%201540%20221%22/%3E%3Cpath%20d=%22M-100%20260%20C%2080%20155,%20190%20345,%20390%20268%20S%20700%20191,%20900%20264%20S%201210%20355,%201540%20255%22/%3E%3Cpath%20d=%22M-100%20294%20C%2080%20201,%20190%20369,%20390%20302%20S%20700%20239,%20900%20298%20S%201210%20374,%201540%20289%22/%3E%3Cpath%20d=%22M-100%20328%20C%2080%20247,%20190%20393,%20390%20336%20S%20700%20203,%20900%20332%20S%201210%20453,%201540%20323%22/%3E%3Cpath%20d=%22M-100%20362%20C%2080%20293,%20190%20417,%20390%20370%20S%20700%20251,%20900%20366%20S%201210%20472,%201540%20357%22/%3E%3Cpath%20d=%22M-100%20396%20C%2080%20339,%20190%20511,%20390%20404%20S%20700%20299,%20900%20400%20S%201210%20491,%201540%20391%22/%3E%3Cpath%20d=%22M-100%20430%20C%2080%20325,%20190%20535,%20390%20438%20S%20700%20347,%20900%20434%20S%201210%20510,%201540%20425%22/%3E%3Cpath%20d=%22M-100%20464%20C%2080%20371,%20190%20559,%20390%20472%20S%20700%20395,%20900%20468%20S%201210%20589,%201540%20459%22/%3E%3Cpath%20d=%22M-100%20498%20C%2080%20417,%20190%20583,%20390%20506%20S%20700%20443,%20900%20502%20S%201210%20608,%201540%20493%22/%3E%3Cpath%20d=%22M-100%20532%20C%2080%20463,%20190%20607,%20390%20540%20S%20700%20407,%20900%20536%20S%201210%20627,%201540%20527%22/%3E%3Cpath%20d=%22M-100%20566%20C%2080%20509,%20190%20631,%20390%20574%20S%20700%20455,%20900%20570%20S%201210%20646,%201540%20561%22/%3E%3Cpath%20d=%22M-100%20600%20C%2080%20495,%20190%20655,%20390%20608%20S%20700%20503,%20900%20604%20S%201210%20725,%201540%20595%22/%3E%3Cpath%20d=%22M-100%20634%20C%2080%20541,%20190%20749,%20390%20642%20S%20700%20551,%20900%20638%20S%201210%20744,%201540%20629%22/%3E%3Cpath%20d=%22M-100%20668%20C%2080%20587,%20190%20773,%20390%20676%20S%20700%20599,%20900%20672%20S%201210%20763,%201540%20663%22/%3E%3Cpath%20d=%22M-100%20702%20C%2080%20633,%20190%20797,%20390%20710%20S%20700%20647,%20900%20706%20S%201210%20782,%201540%20697%22/%3E%3Cpath%20d=%22M-100%20736%20C%2080%20679,%20190%20821,%20390%20744%20S%20700%20611,%20900%20740%20S%201210%20861,%201540%20731%22/%3E%3Cpath%20d=%22M-100%20770%20C%2080%20665,%20190%20845,%20390%20778%20S%20700%20659,%20900%20774%20S%201210%20880,%201540%20765%22/%3E%3Cpath%20d=%22M-100%20804%20C%2080%20711,%20190%20869,%20390%20812%20S%20700%20707,%20900%20808%20S%201210%20899,%201540%20799%22/%3E%3Cpath%20d=%22M-100%20838%20C%2080%20757,%20190%20893,%20390%20846%20S%20700%20755,%20900%20842%20S%201210%20918,%201540%20833%22/%3E%3Cpath%20d=%22M-100%20872%20C%2080%20803,%20190%20987,%20390%20880%20S%20700%20803,%20900%20876%20S%201210%20997,%201540%20867%22/%3E%3Cpath%20d=%22M-100%20906%20C%2080%20849,%20190%201011,%20390%20914%20S%20700%20851,%20900%20910%20S%201210%201016,%201540%20901%22/%3E%3Cpath%20d=%22M-100%20940%20C%2080%20835,%20190%201035,%20390%20948%20S%20700%20815,%20900%20944%20S%201210%201035,%201540%20935%22/%3E%3Cpath%20d=%22M-100%20974%20C%2080%20881,%20190%201059,%20390%20982%20S%20700%20863,%20900%20978%20S%201210%201054,%201540%20969%22/%3E%3Cpath%20d=%22M-100%201008%20C%2080%20927,%20190%201083,%20390%201016%20S%20700%20911,%20900%201012%20S%201210%201133,%201540%201003%22/%3E%3Cpath%20d=%22M-100%201042%20C%2080%20973,%20190%201107,%20390%201050%20S%20700%20959,%20900%201046%20S%201210%201152,%201540%201037%22/%3E%3C/g%3E%3C/svg%3E");
  background-size:110% 110%;background-position:center;background-repeat:no-repeat;
  transform:translate3d(var(--wave-x,0px),var(--wave-y,0px),0) scale(1.02);
- animation:topography-flow 28s ease-in-out infinite alternate;
+ animation:topography-flow 22s ease-in-out infinite;
  will-change:transform,background-position;
 }
-@keyframes topography-flow{0%{background-position:48% 48%;transform:translate3d(var(--wave-x,0px),var(--wave-y,0px),0) scale(1.02)}100%{background-position:53% 52%;transform:translate3d(calc(var(--wave-x,0px) - 10px),calc(var(--wave-y,0px) + 8px),0) scale(1.045)}}
+@keyframes topography-flow{
+  0%{background-position:48% 48%;transform:translate3d(-7px,3px,0) scale(1.025)}
+  25%{background-position:51% 49%;transform:translate3d(5px,-5px,0) scale(1.04)}
+  50%{background-position:53% 52%;transform:translate3d(8px,4px,0) scale(1.03)}
+  75%{background-position:49% 53%;transform:translate3d(-5px,7px,0) scale(1.045)}
+  100%{background-position:48% 48%;transform:translate3d(-7px,3px,0) scale(1.025)}
+}
 @media(max-width:700px){body:not(.project-open)::before{opacity:.22;background-size:165% 120%;}}
 @media(prefers-reduced-motion:reduce){body:not(.project-open)::before{animation:none;}}
 body.project-open::before{display:none!important}
@@ -2741,17 +2886,10 @@ body:not(.project-open) .hero-visual {
 }
 body:not(.project-open) { background-color:#FBF8F6 !important; }
 </style>
-<script id="interactive-topography-cursor-v38">
-(()=>{
- const root=document.body;if(!root)return;
- let frame=0,px=0,py=0;
- document.addEventListener('pointermove',e=>{
-  if(root.classList.contains('project-open'))return;
-  px=(e.clientX/window.innerWidth-.5)*18;py=(e.clientY/window.innerHeight-.5)*14;
-  if(!frame)frame=requestAnimationFrame(()=>{root.style.setProperty('--wave-x',px.toFixed(1)+'px');root.style.setProperty('--wave-y',py.toFixed(1)+'px');frame=0;});
- },{passive:true});
- document.addEventListener('pointerleave',()=>{root.style.setProperty('--wave-x','0px');root.style.setProperty('--wave-y','0px')});
-})();
+<script id="continuous-topography-no-cursor-v60">
+/* La topografía se mueve de forma autónoma; el cursor ya no altera las ondas. */
+document.body.style.removeProperty('--wave-x');
+document.body.style.removeProperty('--wave-y');
 </script>
 
 
@@ -3248,7 +3386,7 @@ body.audiovisual-open #audiovisualDetail{display:block!important}
 (()=>{
   const overlay=document.getElementById('welcomeOverlay');
   if(!overlay)return;
-  const key='leirePortfolioWelcomeDismissed';
+  const key='leirePortfolioWelcomeDismissed_v2';
   let dismissed=false;
   try{dismissed=localStorage.getItem(key)==='yes';}catch(e){}
   if(dismissed)return;
@@ -3267,6 +3405,61 @@ body.audiovisual-open #audiovisualDetail{display:block!important}
 })();
 </script>
 
+<style id="library-home-and-page-v62">
+.library-intro-home{padding:76px max(5vw,28px) 82px;background:linear-gradient(180deg,#fbf8f6 0%,#f7efef 100%);text-align:center;color:#352a2f}
+.library-intro-inner{max-width:820px;margin:auto}
+.library-intro-home .library-eyebrow{font-size:9px;letter-spacing:2.5px;font-weight:bold;color:#c78294}
+.library-intro-home h2{font:400 clamp(36px,4.8vw,54px)/1.1 Georgia,serif;margin:14px 0;color:#352a2f}
+.library-intro-home h2 em{font-weight:400;color:#c78294}
+.library-intro-home p{max-width:700px;margin:0 auto;color:#766970;font-size:12px;line-height:1.9}
+.library-open-button{margin-top:25px;border:1px solid #c78294;border-radius:999px;background:#c78294;color:white;padding:13px 23px;font:inherit;font-size:11px;letter-spacing:.4px;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.library-open-button:hover{transform:translateY(-2px);box-shadow:0 8px 20px #c7829433}
+.library-back-button{display:inline-flex;margin:0 0 30px;border:1px solid #e6cbd2;border-radius:999px;background:#fff9fa;color:#8e5969;padding:10px 17px;font:inherit;font-size:10px;letter-spacing:1px;cursor:pointer}
+#biblioteca{display:none}
+body.library-open>.site-header,body.library-open>.hero-section,body.library-open>#que-hago,body.library-open>#herramientas,body.library-open>#portfolioExperience,body.library-open>#smartDetail,body.library-open>#mainEventsDetail,body.library-open>.library-intro-home,body.library-open>#contacto{display:none!important}
+body.library-open #biblioteca{display:block!important;min-height:100vh}
+.site-header nav{display:flex;align-items:center;justify-content:flex-end;gap:clamp(10px,1.8vw,25px);flex-wrap:nowrap;white-space:nowrap}
+.site-header nav a{white-space:nowrap;font-size:clamp(9px,.78vw,11px);letter-spacing:.35px}
+@media(max-width:760px){.site-header{gap:10px;padding-left:16px;padding-right:16px}.site-header nav{gap:9px}.site-header nav a{font-size:8px;letter-spacing:0}.library-intro-home{padding:58px 22px 64px}}
+</style>
+<script id="library-page-navigation-v62">
+(()=>{const open=document.querySelector('.library-open-button');const back=document.querySelector('.library-back-button');const enter=()=>{document.body.classList.add('library-open');document.getElementById('biblioteca')?.scrollIntoView({block:'start'});};const leave=()=>{document.body.classList.remove('library-open');document.getElementById('biblioteca-intro')?.scrollIntoView({block:'start'});};open?.addEventListener('click',enter);back?.addEventListener('click',leave);})();
+</script>
+\n
+<style id="v63-functional-library-and-header-centering">
+/* Filtros de la biblioteca: el atributo hidden debe prevalecer sobre el layout de las tarjetas. */
+#biblioteca .library-card[hidden]{display:none!important}
+#biblioteca .library-filter:focus-visible{outline:2px solid #c78294;outline-offset:3px;box-shadow:0 0 0 4px rgba(199,130,148,.12)}
+#biblioteca .library-filter:focus:not(:focus-visible){outline:none}
+/* Cabecera: marca y navegación centradas respecto al ancho de la página. */
+.site-header{align-items:center!important;text-align:center!important}
+.site-header .site-mark{display:block!important;align-self:center!important;margin:0 auto!important;text-align:center!important}
+.site-header nav{width:min(900px,100%)!important;max-width:100%;margin:0 auto!important;justify-content:center!important;align-items:center!important}
+.site-header nav a{flex:0 1 auto;text-align:center!important}
+@media(max-width:700px){
+  .site-header{align-items:center!important}
+  .site-header .site-mark{margin:0 auto!important}
+  .site-header nav{justify-content:center!important}
+}
+</style>
+
+<script id="library-soft-image-backgrounds">
+document.addEventListener('DOMContentLoaded',()=>{
+  document.querySelectorAll('#biblioteca .library-image').forEach(frame=>{
+    const img=frame.querySelector('img');
+    if(img && img.getAttribute('src')){
+      frame.style.setProperty('--library-image-bg', `url("${img.getAttribute('src')}")`);
+    }
+  });
+});
+</script>
+<script id="library-hero-button-navigation">
+document.addEventListener('DOMContentLoaded',()=>{
+  const trigger=document.querySelector('.library-hero-button');
+  const openButton=document.querySelector('.library-open-button');
+  if(trigger && openButton) trigger.addEventListener('click',()=>openButton.click());
+});
+</script>
 </body></html>
 
 
@@ -3278,5 +3471,239 @@ body.audiovisual-open #audiovisualDetail{display:block!important}
 /* Integra el fondo blanco del mockup de ordenador de Foro NESI con el fondo de la sección. */
 #mainWebDetail .web-project:first-child .web-mockup img{
   mix-blend-mode:multiply;
+}
+
+
+/* Biblioteca v67: imágenes completas con fondo suave desenfocado */
+#biblioteca .library-image{
+  height:300px;
+  isolation:isolate;
+  background:linear-gradient(135deg,#eee5e8,#f7f1f2);
+}
+#biblioteca .library-image::before{
+  content:"";
+  position:absolute;
+  inset:-18px;
+  z-index:-1;
+  background-image:var(--library-image-bg);
+  background-position:center;
+  background-size:cover;
+  filter:blur(20px);
+  opacity:.30;
+  transform:scale(1.08);
+}
+#biblioteca .library-image img{
+  position:relative;
+  z-index:1;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  padding:10px;
+  box-sizing:border-box;
+  background:transparent;
+}
+#biblioteca .library-image.library-web-image{
+  height:300px;
+  background:linear-gradient(135deg,#eee5e8,#f7f1f2);
+}
+#biblioteca .library-image.library-web-image img{
+  object-fit:contain;
+  mix-blend-mode:normal;
+  padding:12px;
+}
+#biblioteca .library-play{z-index:2}\n#biblioteca .library-card:hover .library-image img{transform:scale(1.015)}
+@media(max-width:620px){
+  #biblioteca .library-image,
+  #biblioteca .library-image.library-web-image{height:290px}
+}
+
+/* Biblioteca v68: cajas blancas y esquinas redondeadas */
+#biblioteca .library-card{
+  background:#fff !important;
+  border:1px solid rgba(187,151,160,.22);
+  border-radius:20px !important;
+  overflow:hidden;
+  box-shadow:0 5px 18px rgba(88,58,68,.045);
+}
+#biblioteca .library-image,
+#biblioteca .library-image.library-web-image{
+  background:#fff !important;
+  border-radius:19px 19px 0 0;
+  overflow:hidden;
+}
+#biblioteca .library-image::before{display:none !important}
+#biblioteca .library-image img,
+#biblioteca .library-image.library-web-image img{
+  background:#fff !important;
+  border-radius:0;
+}
+#biblioteca .library-card-copy{background:#fff}
+#biblioteca .library-card:hover{
+  box-shadow:0 13px 30px rgba(88,58,68,.10);
+}
+
+/* v70: hero actions and lowercase about label */
+.hero-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.hero-button em{color:#c78294;font-style:italic;font-weight:400}
+.library-hero-button{font:inherit;cursor:pointer}
+.library-hero-button span{margin-left:7px}
+@media(max-width:600px){.hero-actions{gap:8px}.hero-button{font-size:11px}}
+
+/* v71: encabezado «Sobre mi» con énfasis únicamente en «mi» */
+#que-hago .about-intro-block > .skills-eyebrow{
+  display:inline-block;
+  font:400 clamp(38px,4.5vw,48px)/1.12 Georgia,serif !important;
+  letter-spacing:-1.2px;
+  text-transform:none;
+  color:#352a2f !important;
+  margin:0 0 18px;
+}
+#que-hago .about-intro-block > .skills-eyebrow em{
+  color:#c78294;
+  font-style:italic;
+  font-weight:400;
+}
+
+/* v72: asegurar que «mi» se muestre en el botón */
+.hero-actions a.hero-button .hero-mi{
+  display:inline !important;
+  visibility:visible !important;
+  opacity:1 !important;
+  color:#fff !important;
+  font-style:italic !important;
+  font-weight:400 !important;
+  font-size:inherit !important;
+  line-height:inherit !important;
+  letter-spacing:inherit !important;
+}
+
+/* v73: reducir espacios verticales entre bloques principales */
+#que-hago.leire-skills{
+  padding-top:38px !important;
+}
+#que-hago .skills-top{
+  margin-bottom:22px !important;
+}
+#que-hago .skills-section-heading{
+  margin-top:28px !important;
+  margin-bottom:16px !important;
+}
+.toolbox-section{
+  padding-top:22px !important;
+  padding-bottom:34px !important;
+}
+
+/* v74: acercar un poco más la caja de herramientas a Mis disciplinas */
+#que-hago .skills-section-heading{
+  margin-bottom:8px !important;
+}
+.toolbox-section{
+  padding-top:10px !important;
+}
+
+/* v75: igualar el espacio entre Sobre mi y Disciplinas al de Disciplinas y herramientas */
+#que-hago .skills-top{
+  margin-bottom:0 !important;
+}
+#que-hago .skills-section-heading{
+  margin-top:18px !important;
+}
+
+/* v76: divisor entre disciplinas y herramientas + ajuste del botón Sobre mi */
+.toolbox-section{
+  border-top:1px solid rgba(199,130,148,.42);
+  margin-top:0 !important;
+  padding-top:10px !important;
+}
+.hero-actions a.hero-button .hero-mi{
+  font-style:italic !important;
+  color:#c78294 !important;
+  margin-left:-3px !important;
+  letter-spacing:-.4px !important;
+}
+
+
+/* v78: texto «Sobre mi» normal y flechas centradas verticalmente en ambas pastillas */
+.hero-actions .hero-button{
+  position:relative !important;
+  display:inline-flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  box-sizing:border-box;
+  padding-right:58px !important;
+}
+.hero-actions .hero-button > span{
+  position:absolute !important;
+  right:22px !important;
+  top:50% !important;
+  transform:translateY(-50%) !important;
+  display:block !important;
+  margin:0 !important;
+  padding:0 !important;
+  line-height:1 !important;
+  font-size:25px !important;
+  font-style:normal !important;
+  font-weight:400 !important;
+}
+.hero-actions a.hero-button .hero-mi{font-style:normal !important;}
+@media(max-width:600px){
+  .hero-actions .hero-button{padding-right:42px !important;}
+  .hero-actions .hero-button > span{right:15px !important;font-size:20px !important;}
+}
+
+
+/* v79: Specialist en cursiva rosa y Biblioteca con inicial mayúscula */
+.hero-copy h1 em{
+  color:#c78294 !important;
+  font-style:italic !important;
+  font-weight:400 !important;
+}
+
+/* v80 · Clientes Smart visibles en conjunto, sin flechas ni paginación */
+#portfolioExperience .smart-client-carousel{display:block!important;overflow:visible!important}
+#portfolioExperience .smart-client-window{overflow:visible!important;width:100%!important}
+#portfolioExperience .smart-client-track{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:18px!important;transform:none!important;width:100%!important;padding:14px 8px 18px!important}
+#portfolioExperience .smart-client-card{width:auto!important;min-width:0!important;flex:auto!important}
+#portfolioExperience .smart-client-arrow,#portfolioExperience .smart-client-dots{display:none!important}
+#portfolioExperience .smart-work-number{display:none!important}
+@media(max-width:760px){#portfolioExperience .smart-client-track{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:14px!important}}
+@media(max-width:480px){#portfolioExperience .smart-client-track{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}}
+
+
+/* v82 · Fondo continuo para la ficha de I+A, con ondas suaves */
+#portfolioExperience #iaClientDetail.is-visible,
+#portfolioExperience #iaClientDetail {
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  background:#f7e6e3 !important;
+}
+#portfolioExperience #iaClientDetail::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  opacity:.42;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='520' viewBox='0 0 900 520'%3E%3Cg fill='none' stroke='%23c78294' stroke-width='1.15' opacity='.42'%3E%3Cpath d='M-80 95 C80 5 170 185 330 95 S580 5 740 95 S990 185 1080 95'/%3E%3Cpath d='M-80 125 C80 35 170 215 330 125 S580 35 740 125 S990 215 1080 125'/%3E%3Cpath d='M-80 155 C80 65 170 245 330 155 S580 65 740 155 S990 245 1080 155'/%3E%3Cpath d='M-80 355 C80 265 170 445 330 355 S580 265 740 355 S990 445 1080 355'/%3E%3Cpath d='M-80 385 C80 295 170 475 330 385 S580 295 740 385 S990 475 1080 385'/%3E%3Cpath d='M-80 415 C80 325 170 505 330 415 S580 325 740 415 S990 505 1080 415'/%3E%3C/g%3E%3C/svg%3E");
+  background-size:min(100%,1100px) auto;
+  background-repeat:repeat;
+}
+#portfolioExperience #iaClientDetail > * {position:relative;z-index:1}
+#portfolioExperience #iaClientDetail .ia-hero,
+#portfolioExperience #iaClientDetail .ia-section,
+#portfolioExperience #iaClientDetail .ia-end {
+  background:transparent !important;
+}
+#portfolioExperience #iaClientDetail .ia-hero {
+  border:0 !important;
+  box-shadow:none !important;
+}
+#portfolioExperience #iaClientDetail .ia-section {
+  border:0 !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  #portfolioExperience #iaClientDetail::before {background-attachment:initial}
 }
 </style>
