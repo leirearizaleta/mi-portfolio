@@ -413,13 +413,415 @@ body{background:var(--paper)}
 @media(prefers-reduced-motion:reduce){#que-hago:before,#experienceHome:before{transition:none}}
 </style>
 
+<link rel="preconnect" href="https://static.wixstatic.com" crossorigin>
+
+<style id="performance-tuning-v89">
+/* Rendimiento: conservar el diseño y evitar animar background-position, que fuerza repintados. */
+body:not(.project-open)::before {
+  animation: topography-flow-light 30s ease-in-out infinite !important;
+  background-position: center !important;
+  will-change: transform;
+}
+@keyframes topography-flow-light {
+  0%,100% { transform: translate3d(-4px,2px,0) scale(1.02); }
+  50% { transform: translate3d(4px,-3px,0) scale(1.035); }
+}
+@media (prefers-reduced-motion: reduce) {
+  body:not(.project-open)::before { animation: none !important; transform: none !important; }
+}
+/* Evita que la animación decorativa del sello consuma recursos continuamente. */
+@media (hover: none), (max-width: 700px) {
+  .contact-stamp { animation: none !important; }
+}
+</style>
+
+<style id="discipline-folder-arrows-v91">
+/* Indicadores de navegación para disciplinas con carpeta y contraste de Análisis. */
+.leire-skills .skill-card.audiovisual-trigger .skill-arrow,
+.leire-skills .skill-card.main-events-trigger .skill-arrow,
+.leire-skills .skill-card.main-web-trigger .skill-arrow{
+  display:block;
+  color:#a7687d;
+  right:17px;
+  bottom:14px;
+  font-size:23px;
+  line-height:1;
+  opacity:.9;
+}
+.leire-skills .skill-card.audiovisual-trigger:hover .skill-arrow,
+.leire-skills .skill-card.main-events-trigger:hover .skill-arrow,
+.leire-skills .skill-card.main-web-trigger:hover .skill-arrow{
+  transform:translate(4px,-3px);
+}
+.leire-skills .skill-card.card-dark .skill-card-content,
+.leire-skills .skill-card.card-dark .skill-card-content h3,
+.leire-skills .skill-card.card-dark .skill-card-content p,
+.leire-skills .skill-card.card-dark .skill-category{
+  color:#352a2f;
+}
+</style>
+
+
+<style id="audiovisual-uniform-cards-v92">
+/* Unificar la composición de todas las tarjetas del carrusel audiovisual. */
+#audiovisualDetail .av-card{
+  box-sizing:border-box;
+  min-height:520px;
+  display:none;
+  flex-direction:column;
+  align-self:stretch;
+}
+#audiovisualDetail .av-card.is-center,
+#audiovisualDetail .av-card.is-side{
+  display:flex;
+}
+#audiovisualDetail .av-card-image{
+  flex:0 0 250px;
+  height:250px!important;
+  min-height:250px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  background:rgba(215,230,240,.42);
+}
+#audiovisualDetail .av-card-image img{
+  width:100%;
+  height:100%!important;
+  max-height:100%!important;
+  object-fit:contain!important;
+  object-position:center;
+}
+#audiovisualDetail .av-card-copy{
+  display:flex!important;
+  flex:1 1 auto;
+  flex-direction:column;
+  align-items:flex-start;
+  min-height:245px;
+  box-sizing:border-box;
+}
+#audiovisualDetail .av-card-kicker{
+  min-height:20px;
+}
+#audiovisualDetail .av-card h3{
+  min-height:42px;
+  margin:9px 0;
+}
+#audiovisualDetail .av-card p{
+  min-height:48px;
+  margin-bottom:12px;
+}
+#audiovisualDetail .av-card .av-metrics{
+  min-height:58px;
+  width:100%;
+  margin-top:auto;
+  margin-bottom:12px;
+}
+#audiovisualDetail .av-card:not(:has(.av-metrics)) .av-card-copy:after{
+  content:"";
+  display:block;
+  min-height:70px;
+  width:100%;
+  margin-top:auto;
+}
+#audiovisualDetail .av-card .av-watch{
+  display:block;
+  margin-top:auto;
+  min-height:18px;
+}
+#audiovisualDetail .av-card:has(.av-metrics) .av-watch{
+  margin-top:0;
+}
+@media(max-width:760px){
+  #audiovisualDetail .av-card{min-height:440px}
+  #audiovisualDetail .av-card-image{
+    flex-basis:190px;
+    height:190px!important;
+    min-height:190px;
+  }
+  #audiovisualDetail .av-card-copy{min-height:230px}
+  #audiovisualDetail .av-card h3{min-height:38px}
+  #audiovisualDetail .av-card p{min-height:44px}
+}
+</style>
+
+
+<style id="audiovisual-image-only-normalization-v93">
+/* Mantener intactas las dimensiones originales de las tarjetas; igualar solo el área de imagen. */
+#audiovisualDetail .av-card{
+  min-height:0!important;
+  display:none;
+  flex-direction:initial;
+  align-self:initial;
+}
+#audiovisualDetail .av-card.is-center,
+#audiovisualDetail .av-card.is-side{
+  display:block;
+}
+#audiovisualDetail .av-card-image{
+  box-sizing:border-box;
+  width:100%;
+  height:250px!important;
+  min-height:250px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  background:rgba(215,230,240,.42);
+}
+#audiovisualDetail .av-card-image img{
+  display:block;
+  width:100%;
+  height:100%!important;
+  max-height:100%!important;
+  object-fit:contain!important;
+  object-position:center;
+}
+#audiovisualDetail .av-card-copy{
+  display:block!important;
+  min-height:0!important;
+  flex:initial;
+}
+#audiovisualDetail .av-card-kicker,
+#audiovisualDetail .av-card h3,
+#audiovisualDetail .av-card p{
+  min-height:0!important;
+}
+#audiovisualDetail .av-card .av-metrics{
+  min-height:0!important;
+  margin-top:initial;
+  margin-bottom:initial;
+}
+#audiovisualDetail .av-card:not(:has(.av-metrics)) .av-card-copy:after{
+  content:none!important;
+}
+#audiovisualDetail .av-card .av-watch{
+  min-height:0!important;
+  margin-top:initial;
+}
+@media(max-width:760px){
+  #audiovisualDetail .av-card-image{
+    height:190px!important;
+    min-height:190px;
+  }
+}
+</style>
+
+
+<style id="audiovisual-equal-card-size-v94">
+/* Las tres tarjetas visibles mantienen exactamente el mismo tamaño.
+   Se reduce el marco de imagen, no se agranda ni se altera la tarjeta activa. */
+#audiovisualDetail .av-carousel{
+  align-items:stretch;
+}
+#audiovisualDetail .av-card,
+#audiovisualDetail .av-card.is-center,
+#audiovisualDetail .av-card.is-side{
+  box-sizing:border-box;
+  width:29%!important;
+  flex:0 0 29%!important;
+  height:420px!important;
+  min-height:420px!important;
+  padding:12px!important;
+  opacity:1!important;
+  transform:none!important;
+  display:none;
+  box-shadow:0 14px 35px rgba(48,76,98,.10)!important;
+}
+#audiovisualDetail .av-card.is-center,
+#audiovisualDetail .av-card.is-side{
+  display:flex!important;
+  flex-direction:column!important;
+}
+#audiovisualDetail .av-card-image{
+  flex:0 0 150px!important;
+  width:100%;
+  height:150px!important;
+  min-height:150px!important;
+  max-height:150px!important;
+  overflow:hidden!important;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:12px;
+  background:rgba(215,230,240,.42)!important;
+}
+#audiovisualDetail .av-card-image img{
+  width:100%!important;
+  height:100%!important;
+  max-height:100%!important;
+  object-fit:contain!important;
+  object-position:center;
+}
+#audiovisualDetail .av-card-copy{
+  display:flex!important;
+  flex:1 1 auto!important;
+  flex-direction:column!important;
+  min-height:0!important;
+  padding:12px 6px 6px!important;
+  overflow:hidden;
+}
+#audiovisualDetail .av-card-kicker{font-size:8px}
+#audiovisualDetail .av-card h3{
+  min-height:42px!important;
+  max-height:42px;
+  overflow:hidden;
+  font-size:17px!important;
+  line-height:1.2;
+}
+#audiovisualDetail .av-card p{
+  min-height:42px!important;
+  max-height:42px;
+  overflow:hidden;
+  font-size:9px!important;
+}
+#audiovisualDetail .av-card .av-watch{margin-top:auto!important}
+#audiovisualDetail .av-card .av-metrics{margin-top:auto}
+@media(max-width:760px){
+  #audiovisualDetail .av-card,
+  #audiovisualDetail .av-card.is-center,
+  #audiovisualDetail .av-card.is-side{
+    width:72%!important;
+    flex-basis:72%!important;
+    height:390px!important;
+    min-height:390px!important;
+  }
+  #audiovisualDetail .av-card-image{
+    flex-basis:135px!important;
+    height:135px!important;
+    min-height:135px!important;
+    max-height:135px!important;
+  }
+}
+</style>
+
+
+<style id="audiovisual-equal-boxes-fit-full-image-v95">
+/* v95: cajas idénticas; la creatividad completa se ajusta por altura, sin recorte. */
+#audiovisualDetail .av-carousel{
+  display:flex!important;
+  align-items:stretch!important;
+  justify-content:center!important;
+  gap:16px!important;
+}
+#audiovisualDetail .av-carousel .av-card,
+#audiovisualDetail .av-carousel .av-card.is-center,
+#audiovisualDetail .av-carousel .av-card.is-side{
+  box-sizing:border-box!important;
+  width:29%!important;
+  min-width:0!important;
+  max-width:29%!important;
+  flex:0 0 29%!important;
+  height:430px!important;
+  min-height:430px!important;
+  max-height:430px!important;
+  display:none;
+  flex-direction:column!important;
+  align-self:stretch!important;
+  transform:none!important;
+  opacity:1!important;
+  overflow:hidden!important;
+  padding:12px!important;
+}
+#audiovisualDetail .av-carousel .av-card.is-center,
+#audiovisualDetail .av-carousel .av-card.is-side{
+  display:flex!important;
+}
+#audiovisualDetail .av-carousel .av-card-image{
+  box-sizing:border-box!important;
+  width:100%!important;
+  height:205px!important;
+  min-height:205px!important;
+  max-height:205px!important;
+  flex:0 0 205px!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  overflow:hidden!important;
+  background:rgba(215,230,240,.32)!important;
+  border-radius:12px!important;
+}
+#audiovisualDetail .av-carousel .av-card-image img{
+  display:block!important;
+  width:auto!important;
+  height:100%!important;
+  max-width:100%!important;
+  max-height:100%!important;
+  object-fit:contain!important;
+  object-position:center!important;
+  margin:0 auto!important;
+}
+#audiovisualDetail .av-carousel .av-card-copy{
+  box-sizing:border-box!important;
+  display:flex!important;
+  flex:1 1 auto!important;
+  flex-direction:column!important;
+  min-height:0!important;
+  height:auto!important;
+  overflow:hidden!important;
+  padding:12px 6px 6px!important;
+}
+#audiovisualDetail .av-carousel .av-card-kicker{
+  flex:0 0 auto!important;
+  min-height:16px!important;
+}
+#audiovisualDetail .av-carousel .av-card h3{
+  flex:0 0 auto!important;
+  min-height:42px!important;
+  max-height:42px!important;
+  overflow:hidden!important;
+  margin:8px 0!important;
+}
+#audiovisualDetail .av-carousel .av-card p{
+  flex:0 0 auto!important;
+  min-height:42px!important;
+  max-height:42px!important;
+  overflow:hidden!important;
+}
+#audiovisualDetail .av-carousel .av-card .av-metrics{
+  margin-top:auto!important;
+  flex:0 0 auto!important;
+}
+#audiovisualDetail .av-carousel .av-card .av-watch{
+  margin-top:auto!important;
+  flex:0 0 auto!important;
+}
+@media(max-width:760px){
+  #audiovisualDetail .av-carousel{gap:8px!important}
+  #audiovisualDetail .av-carousel .av-card,
+  #audiovisualDetail .av-carousel .av-card.is-center,
+  #audiovisualDetail .av-carousel .av-card.is-side{
+    width:72%!important;
+    max-width:72%!important;
+    flex-basis:72%!important;
+    height:400px!important;
+    min-height:400px!important;
+    max-height:400px!important;
+  }
+  #audiovisualDetail .av-carousel .av-card-image{
+    height:185px!important;
+    min-height:185px!important;
+    max-height:185px!important;
+    flex-basis:185px!important;
+  }
+}
+</style>
+
+
+<style id="audiovisual-image-frame-white-v96">
+/* Solo cambia el fondo interior del marco de las imágenes a blanco. */
+#audiovisualDetail .av-carousel .av-card-image{
+  background:#fff!important;
+}
+</style>
+
 </head><body><header class="site-header" id="inicio">
   <a class="site-mark" href="#inicio" aria-label="Ir al inicio">AG</a>
   <nav aria-label="Navegación principal"><a href="#inicio">Inicio</a><a href="#que-hago">Acerca de mí</a><a href="#contacto">Contacto</a></nav>
 </header>
 <section class="hero-section" aria-label="Presentación">
   <div class="hero-copy"><h1>Marketing &amp;<br>Communication<br><em>Specialist</em></h1><div class="hero-actions"><a class="hero-button" href="#que-hago">Sobre mi <span>→</span></a><button class="hero-button library-hero-button" type="button">Biblioteca de contenidos <span>→</span></button></div></div>
-  <div class="hero-visual"><img src="https://static.wixstatic.com/media/0b0e5b_33aa110f27384347a38ffc3fee88c4ab~mv2.png" alt="Leire Arizaleta" class="hero-person" loading="eager" decoding="async" referrerpolicy="strict-origin-when-cross-origin"></div>
+  <div class="hero-visual"><img src="https://static.wixstatic.com/media/0b0e5b_33aa110f27384347a38ffc3fee88c4ab~mv2.png" alt="Leire Arizaleta" class="hero-person" decoding="async" referrerpolicy="strict-origin-when-cross-origin" loading="eager" fetchpriority="high"></div>
 </section>
 <section class="leire-skills" id="que-hago">
   <div class="skills-inner">
@@ -476,6 +878,7 @@ body{background:var(--paper)}
             <h3>Contenido<br>audiovisual</h3>
             <p>Grabación, edición de vídeo y narrativas visuales para entornos digitales.</p>
           </div>
+          <span class="skill-arrow" aria-hidden="true">→</span>
         </article>
 
         <!-- 03 EMAIL MARKETING -->
@@ -505,6 +908,7 @@ body{background:var(--paper)}
             <h3>Eventos</h3>
             <p>Organización, coordinación y comunicación de eventos y encuentros profesionales.</p>
           </div>
+          <span class="skill-arrow" aria-hidden="true">→</span>
         </article>
 
         <!-- 05 MARKETING Y ANÁLISIS -->
@@ -539,6 +943,7 @@ body{background:var(--paper)}
             <h3>Gestión<br>web</h3>
             <p>Actualización, mantenimiento y gestión de contenidos en páginas web.</p>
           </div>
+          <span class="skill-arrow" aria-hidden="true">→</span>
         </article>
 
         <!-- 07 COMUNICACIÓN CORPORATIVA -->
@@ -1272,7 +1677,7 @@ document.addEventListener('DOMContentLoaded',()=>{
 
           <button class="experience-card sms-trigger" type="button" aria-label="Abrir proyecto Smart Media Solutions">
             <div class="card-top"><span>01</span><span>AGENCIA · MARKETING</span></div>
-            <div class="logo-area"><img src="https://static.wixstatic.com/media/0b0e5b_b20b3a75672e40b093dbd9f7fdb87ca2~mv2.jpeg" alt="Smart Media Solutions"></div>
+            <div class="logo-area"><img src="https://static.wixstatic.com/media/0b0e5b_b20b3a75672e40b093dbd9f7fdb87ca2~mv2.jpeg" alt="Smart Media Solutions" decoding="async" loading="lazy"></div>
             <div class="card-content">
               <h3>Smart Media Solutions</h3>
               <span class="card-line"></span>
@@ -1284,7 +1689,7 @@ document.addEventListener('DOMContentLoaded',()=>{
 
           <button class="experience-card ntt-trigger" type="button" aria-label="Abrir proyecto NTT DATA y Teaming">
             <div class="card-top"><span>02</span><span>IMPACTO SOCIAL</span></div>
-            <div class="logo-area"><img src="https://static.wixstatic.com/media/0b0e5b_dc11c6dc72ed4a8f95b5bf2f32824a9f~mv2.png" alt="NTT DATA"></div>
+            <div class="logo-area"><img src="https://static.wixstatic.com/media/0b0e5b_dc11c6dc72ed4a8f95b5bf2f32824a9f~mv2.png" alt="NTT DATA" decoding="async" loading="lazy"></div>
             <div class="card-content">
               <h3>NTT DATA</h3>
               <span class="card-line"></span>
@@ -1296,7 +1701,7 @@ document.addEventListener('DOMContentLoaded',()=>{
 
           <button class="experience-card carmon-trigger" type="button" aria-label="Abrir experiencia en Carmon Inversiones">
             <div class="card-top"><span>03</span><span>SECTOR INMOBILIARIO</span></div>
-            <div class="logo-area"><img src="https://static.wixstatic.com/media/0b0e5b_b442617d6e55446b877f8b810bf19202~mv2.jpg" alt="Carmon Inversiones"></div>
+            <div class="logo-area"><img src="https://static.wixstatic.com/media/0b0e5b_b442617d6e55446b877f8b810bf19202~mv2.jpg" alt="Carmon Inversiones" decoding="async" loading="lazy"></div>
             <div class="card-content">
               <h3>Carmon Inversiones</h3>
               <span class="card-line"></span>
@@ -1308,7 +1713,7 @@ document.addEventListener('DOMContentLoaded',()=>{
 
           <article class="experience-card">
             <div class="card-top"><span>04</span><span>INNOVACIÓN SOCIAL</span></div>
-            <div class="logo-area"><img src="https://static.wixstatic.com/media/0b0e5b_4f577bea27c44f07b3372240f5f65a7d~mv2.jpeg" alt="Foro NESI"></div>
+            <div class="logo-area"><img src="https://static.wixstatic.com/media/0b0e5b_4f577bea27c44f07b3372240f5f65a7d~mv2.jpeg" alt="Foro NESI" decoding="async" loading="lazy"></div>
             <div class="card-content">
               <h3>Foro NESI</h3>
               <span class="card-line"></span>
@@ -1320,7 +1725,7 @@ document.addEventListener('DOMContentLoaded',()=>{
 
           <article class="experience-card">
             <div class="card-top"><span>05</span><span>PRODUCCIÓN AUDIOVISUAL</span></div>
-            <div class="logo-area"><img src="https://static.wixstatic.com/media/0b0e5b_47211b2b31c2485cbb7bdcbb1aa78196~mv2.jpg" alt="Shine Iberia"></div>
+            <div class="logo-area"><img src="https://static.wixstatic.com/media/0b0e5b_47211b2b31c2485cbb7bdcbb1aa78196~mv2.jpg" alt="Shine Iberia" decoding="async" loading="lazy"></div>
             <div class="card-content">
               <h3>Shine Iberia</h3>
               <span class="card-line"></span>
@@ -1344,7 +1749,7 @@ document.addEventListener('DOMContentLoaded',()=>{
 
     <header class="smart-hero">
       <div class="smart-logo-wrap">
-        <img src="https://static.wixstatic.com/media/0b0e5b_a82d96365cec4dd68c6b291d1077637c~mv2.png" alt="Identidad visual de Smart Media Solutions">
+        <img src="https://static.wixstatic.com/media/0b0e5b_a82d96365cec4dd68c6b291d1077637c~mv2.png" alt="Identidad visual de Smart Media Solutions" decoding="async" loading="lazy">
       </div>
       <div class="smart-hero-copy">
         <span class="smart-kicker">AGENCIA · COMUNICACIÓN · MARKETING</span>
@@ -1365,12 +1770,12 @@ document.addEventListener('DOMContentLoaded',()=>{
       <div class="smart-client-carousel" aria-label="Carrusel de clientes">
         <div class="smart-client-window">
           <div class="smart-client-track">
-            <article class="smart-client-card"><div class="smart-client-logo"><img src="https://static.wixstatic.com/media/0b0e5b_a82d96365cec4dd68c6b291d1077637c~mv2.png" alt="I+A"></div><h3>I+A</h3><span>Redes sociales · Web · Formación · Eventos</span></article>
-            <article class="smart-client-card"><div class="smart-client-logo"><img src="https://static.wixstatic.com/media/0b0e5b_502d86498ece4165a46a7b59fb8cd9a8~mv2.png" alt="AIMC"></div><h3>AIMC</h3><span>Redes sociales · Difusión · Notas de prensa</span></article>
-            <article class="smart-client-card"><div class="smart-client-logo"><img src="https://static.wixstatic.com/media/0b0e5b_8d1d4fadf88f4fdb8421f8f48a3a042d~mv2.png" alt="ODEC"></div><h3>ODEC</h3><span>Redes sociales · Difusión</span></article>
-            <article class="smart-client-card"><div class="smart-client-logo"><img src="https://static.wixstatic.com/media/0b0e5b_949c01d9ea3f43ccad0f26e5fff4b35d~mv2.png" alt="Vocento"></div><h3>Vocento</h3><span>Clippings de prensa</span></article>
-            <article class="smart-client-card"><div class="smart-client-logo"><img src="https://static.wixstatic.com/media/0b0e5b_2f80f019ee7946e39f62e6ee6d851223~mv2.png" alt="ARI"></div><h3>ARI</h3><span>Eventos</span></article>
-            <article class="smart-client-card"><div class="smart-client-logo"><img src="https://static.wixstatic.com/media/0b0e5b_8a7dfdde1c884cae8ad0078888dc3111~mv2.png" alt="AEDEMO"></div><h3>AEDEMO</h3><span>Eventos · Comunicación</span></article>
+            <article class="smart-client-card"><div class="smart-client-logo"><img src="https://static.wixstatic.com/media/0b0e5b_a82d96365cec4dd68c6b291d1077637c~mv2.png" alt="I+A" decoding="async" loading="lazy"></div><h3>I+A</h3><span>Redes sociales · Web · Formación · Eventos</span></article>
+            <article class="smart-client-card"><div class="smart-client-logo"><img src="https://static.wixstatic.com/media/0b0e5b_502d86498ece4165a46a7b59fb8cd9a8~mv2.png" alt="AIMC" decoding="async" loading="lazy"></div><h3>AIMC</h3><span>Redes sociales · Difusión · Notas de prensa</span></article>
+            <article class="smart-client-card"><div class="smart-client-logo"><img src="https://static.wixstatic.com/media/0b0e5b_8d1d4fadf88f4fdb8421f8f48a3a042d~mv2.png" alt="ODEC" decoding="async" loading="lazy"></div><h3>ODEC</h3><span>Redes sociales · Difusión</span></article>
+            <article class="smart-client-card"><div class="smart-client-logo"><img src="https://static.wixstatic.com/media/0b0e5b_949c01d9ea3f43ccad0f26e5fff4b35d~mv2.png" alt="Vocento" decoding="async" loading="lazy"></div><h3>Vocento</h3><span>Clippings de prensa</span></article>
+            <article class="smart-client-card"><div class="smart-client-logo"><img src="https://static.wixstatic.com/media/0b0e5b_2f80f019ee7946e39f62e6ee6d851223~mv2.png" alt="ARI" decoding="async" loading="lazy"></div><h3>ARI</h3><span>Eventos</span></article>
+            <article class="smart-client-card"><div class="smart-client-logo"><img src="https://static.wixstatic.com/media/0b0e5b_8a7dfdde1c884cae8ad0078888dc3111~mv2.png" alt="AEDEMO" decoding="async" loading="lazy"></div><h3>AEDEMO</h3><span>Eventos · Comunicación</span></article>
           </div>
         </div>
       </div>
@@ -1428,7 +1833,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   <section id="iaClientDetail" class="ia-client-detail" aria-hidden="true">
     <div class="ia-topbar"><button class="ia-back" type="button">← VOLVER A SMART MEDIA SOLUTIONS</button><span>CLIENTE · I+A</span></div>
     <header class="ia-hero">
-      <div class="ia-brand"><img src="https://static.wixstatic.com/media/0b0e5b_a82d96365cec4dd68c6b291d1077637c~mv2.png" alt="Identidad visual de I+A"></div>
+      <div class="ia-brand"><img src="https://static.wixstatic.com/media/0b0e5b_a82d96365cec4dd68c6b291d1077637c~mv2.png" alt="Identidad visual de I+A" decoding="async" loading="lazy"></div>
       <div><span class="ia-kicker">INSIGHTS + ANALYTICS ESPAÑA · COMUNICACIÓN</span><h1>I+A <em>España.</em></h1>
         <p><strong>I+A ha sido el principal cliente de Smart Media Solutions</strong> y la cuenta con la que hemos trabajado de forma más continuada, en el día a día de la agencia. He participado en la gestión y desarrollo de su comunicación, acompañando sus necesidades y actividad habitual en distintos canales.</p>
         <p>Un trabajo transversal y constante que abarca redes sociales, web, formación, eventos, notas de prensa, boletín mensual y comunicaciones corporativas.</p>
@@ -1466,7 +1871,7 @@ document.addEventListener('DOMContentLoaded',()=>{
     </div>
     <header class="carmon-hero">
       <div class="carmon-logo">
-        <img src="https://static.wixstatic.com/media/0b0e5b_b442617d6e55446b877f8b810bf19202~mv2.jpg" alt="Carmon Inversiones">
+        <img src="https://static.wixstatic.com/media/0b0e5b_b442617d6e55446b877f8b810bf19202~mv2.jpg" alt="Carmon Inversiones" decoding="async" loading="lazy">
       </div>
       <div>
         <span class="carmon-kicker">SECTOR INMOBILIARIO · COMUNICACIÓN</span>
@@ -1517,8 +1922,8 @@ document.addEventListener('DOMContentLoaded',()=>{
 
     <header class="ntt-header">
       <div class="ntt-brand">
-        <img src="https://static.wixstatic.com/media/0b0e5b_dc11c6dc72ed4a8f95b5bf2f32824a9f~mv2.png" alt="NTT DATA">
-        <img src="https://static.wixstatic.com/media/0b0e5b_26c570eb1b0245eb90e9e027391f2aab~mv2.png" alt="Teaming">
+        <img src="https://static.wixstatic.com/media/0b0e5b_dc11c6dc72ed4a8f95b5bf2f32824a9f~mv2.png" alt="NTT DATA" decoding="async" loading="lazy">
+        <img src="https://static.wixstatic.com/media/0b0e5b_26c570eb1b0245eb90e9e027391f2aab~mv2.png" alt="Teaming" decoding="async" loading="lazy">
       </div>
       <div class="ntt-intro">
         <span class="ntt-kicker">MARKETING · COMUNICACIÓN · IMPACTO SOCIAL</span>
@@ -1542,7 +1947,7 @@ document.addEventListener('DOMContentLoaded',()=>{
         <div class="reel-grid">
 
           <div class="reel-item reel-link-item" data-url="https://www.instagram.com/reels/Db6TAwOCN2g/" role="link" tabindex="0" aria-label="Abrir campaña Más investigación, más vida en Instagram">
-            <div class="reel-image"><img src="https://static.wixstatic.com/media/0b0e5b_f0c71d31ff9446469da7540f34b9cff7~mv2.png" alt="Más investigación, más vida"></div>
+            <div class="reel-image"><img src="https://static.wixstatic.com/media/0b0e5b_f0c71d31ff9446469da7540f34b9cff7~mv2.png" alt="Más investigación, más vida" decoding="async" loading="lazy"></div>
             <strong>Más investigación, más vida</strong>
             <span class="reel-description">Una campaña para dar visibilidad a la investigación.</span>
             <span class="reel-metric">42.892 visualizaciones</span>
@@ -1551,7 +1956,7 @@ document.addEventListener('DOMContentLoaded',()=>{
           </div>
 
           <div class="reel-item reel-link-item" data-url="https://www.instagram.com/reels/DdRhZnwoKp4/" role="link" tabindex="0" aria-label="Abrir historia de Leo en Instagram">
-            <div class="reel-image"><img src="https://static.wixstatic.com/media/0b0e5b_902d173945d14ff787916c660ebe6053~mv2.png" alt="Historia de Leo en Teaming"></div>
+            <div class="reel-image"><img src="https://static.wixstatic.com/media/0b0e5b_902d173945d14ff787916c660ebe6053~mv2.png" alt="Historia de Leo en Teaming" decoding="async" loading="lazy"></div>
             <strong>La historia de Leo</strong>
             <span class="reel-description">Un niño que nunca deja de sonreír.</span>
             <span class="reel-metric">61.930 visualizaciones</span>
@@ -1561,7 +1966,7 @@ document.addEventListener('DOMContentLoaded',()=>{
           </div>
 
           <div class="reel-item reel-link-item" data-url="https://www.instagram.com/reels/DZdHhw4gid4/" role="link" tabindex="0" aria-label="Abrir historia solidaria en Instagram">
-            <div class="reel-image"><img src="https://static.wixstatic.com/media/0b0e5b_8c9d499294b34638a6ab00eed480f618~mv2.png" alt="Historia solidaria de Teaming"></div>
+            <div class="reel-image"><img src="https://static.wixstatic.com/media/0b0e5b_8c9d499294b34638a6ab00eed480f618~mv2.png" alt="Historia solidaria de Teaming" decoding="async" loading="lazy"></div>
             <strong>Historias que cambian vidas</strong>
             <span class="reel-description">Una historia solidaria de Teaming.</span>
             <span class="reel-metric">102.066 visualizaciones</span>
@@ -1596,7 +2001,7 @@ document.addEventListener('DOMContentLoaded',()=>{
             </div>
             <div class="laptop">
               <div class="laptop-screen">
-                <img class="laptop-image" src="https://static.wixstatic.com/media/0b0e5b_e54a6023fd69437f9c78b11bc87bc686~mv2.png" alt="Web de Teaming en portátil">
+                <img class="laptop-image" src="https://static.wixstatic.com/media/0b0e5b_e54a6023fd69437f9c78b11bc87bc686~mv2.png" alt="Web de Teaming en portátil" decoding="async" loading="lazy">
               </div>
               <div class="laptop-base"></div>
             </div>
@@ -1623,21 +2028,21 @@ document.addEventListener('DOMContentLoaded',()=>{
         <div class="reel-grid">
 
           <div class="reel-item reel-link-item" data-url="https://www.instagram.com/reels/DdlhoxvDm3P/" role="link" tabindex="0" aria-label="Abrir contenido Descúbrelo mañana en Instagram">
-            <div class="reel-image"><img src="https://static.wixstatic.com/media/0b0e5b_2a6ea7edef714451a557a0823a5d4649~mv2.png" alt="Descúbrelo mañana"></div>
+            <div class="reel-image"><img src="https://static.wixstatic.com/media/0b0e5b_2a6ea7edef714451a557a0823a5d4649~mv2.png" alt="Descúbrelo mañana" decoding="async" loading="lazy"></div>
             <strong>Descúbrelo mañana</strong>
             <span class="reel-description">Una pieza de comunicación para generar expectación.</span>
             <span class="reel-link">Ver Reel en Instagram ↗</span>
           </div>
 
           <div class="reel-item reel-link-item" data-url="https://www.instagram.com/reels/Dd4d3OdDZd8/" role="link" tabindex="0" aria-label="Abrir contenido Juntos cambiamos vidas en Instagram">
-            <div class="reel-image"><img src="https://static.wixstatic.com/media/0b0e5b_cf97463ed4f54dfdb3146ad65376bb95~mv2.png" alt="Juntos cambiamos vidas"></div>
+            <div class="reel-image"><img src="https://static.wixstatic.com/media/0b0e5b_cf97463ed4f54dfdb3146ad65376bb95~mv2.png" alt="Juntos cambiamos vidas" decoding="async" loading="lazy"></div>
             <strong>Juntos cambiamos vidas</strong>
             <span class="reel-description">Comunicación del propósito y los valores de Teaming.</span>
             <span class="reel-link">Ver Reel en Instagram ↗</span>
           </div>
 
           <div class="reel-item reel-link-item" data-url="https://www.instagram.com/reels/DdrW6SQjLs8/" role="link" tabindex="0" aria-label="Abrir contenido audiovisual de Teaming en Instagram">
-            <div class="reel-image"><img src="https://static.wixstatic.com/media/0b0e5b_fcdd7fad4ed142fa9a67d168fbaebddb~mv2.png" alt="Contenido audiovisual de Teaming"></div>
+            <div class="reel-image"><img src="https://static.wixstatic.com/media/0b0e5b_fcdd7fad4ed142fa9a67d168fbaebddb~mv2.png" alt="Contenido audiovisual de Teaming" decoding="async" loading="lazy"></div>
             <strong>Teaming en redes</strong>
             <span class="reel-description">Contenidos audiovisuales para acercar la iniciativa a nuevas audiencias.</span>
             <span class="reel-link">Ver Reel en Instagram ↗</span>
@@ -2090,11 +2495,11 @@ document.addEventListener('DOMContentLoaded',()=>{
       </div>
       <div class="web-project-grid">
         <a class="web-project" href="https://nesi.es/" target="_blank" rel="noopener noreferrer" aria-label="Visitar la web de Foro NESI">
-          <div class="web-mockup"><img src="https://static.wixstatic.com/media/0b0e5b_cb25629f716d49feacb6e3e9fda38d9b~mv2.png" alt="Mockup de ordenador mostrando la web de Foro NESI"></div>
+          <div class="web-mockup"><img src="https://static.wixstatic.com/media/0b0e5b_cb25629f716d49feacb6e3e9fda38d9b~mv2.png" alt="Mockup de ordenador mostrando la web de Foro NESI" decoding="async" loading="lazy"></div>
           <div class="web-project-caption"><span>FORO NESI</span><h3>Gestión y actualización web <i aria-hidden="true">↗</i></h3><p>Actualización visual y de contenidos de la página web.</p></div>
         </a>
         <a class="web-project" href="https://ia-espana.org/" target="_blank" rel="noopener noreferrer" aria-label="Visitar la web de Insights & Analytics España">
-          <div class="web-mockup"><img src="https://static.wixstatic.com/media/0b0e5b_43be39bdc6984c35bdd6cd9474ccbb50~mv2.png" alt="Mockup del boletín de Insights & Analytics España"></div>
+          <div class="web-mockup"><img src="https://static.wixstatic.com/media/0b0e5b_43be39bdc6984c35bdd6cd9474ccbb50~mv2.png" alt="Mockup del boletín de Insights & Analytics España" decoding="async" loading="lazy"></div>
           <div class="web-project-caption"><span>INSIGHTS &amp; ANALYTICS ESPAÑA</span><h3>Gestión de contenidos web <i aria-hidden="true">↗</i></h3><p>Actualización de contenidos y apoyo en la gestión de la web de la asociación.</p></div>
         </a>
       </div>
@@ -2181,59 +2586,59 @@ document.addEventListener('DOMContentLoaded',()=>{
     </div>
     <div class="library-grid" id="libraryGrid">
       <a class="library-card library-media" data-category="audiovisual" href="https://www.instagram.com/reels/Db6TAwOCN2g/" target="_blank" rel="noopener noreferrer">
-        <div class="library-image"><img src="https://static.wixstatic.com/media/0b0e5b_f0c71d31ff9446469da7540f34b9cff7~mv2.png" alt="Creatividad de la campaña Más investigación, más vida" loading="lazy"><span class="library-play">▶</span></div>
+        <div class="library-image"><img src="https://static.wixstatic.com/media/0b0e5b_f0c71d31ff9446469da7540f34b9cff7~mv2.png" alt="Creatividad de la campaña Más investigación, más vida" decoding="async" loading="lazy"><span class="library-play">▶</span></div>
         <div class="library-card-copy"><span>NTT DATA · TEAMING · REEL</span><h3>Más investigación, más vida</h3><p>42.892 visualizaciones · 2.267 interacciones · 84 seguidores</p><b>VER CONTENIDO ↗</b></div>
       </a>
       <a class="library-card library-media" data-category="audiovisual" href="https://www.instagram.com/reels/DdRhZnwoKp4/" target="_blank" rel="noopener noreferrer">
-        <div class="library-image"><img src="https://static.wixstatic.com/media/0b0e5b_902d173945d14ff787916c660ebe6053~mv2.png" alt="Creatividad de La historia de Leo" loading="lazy"><span class="library-play">▶</span></div>
+        <div class="library-image"><img src="https://static.wixstatic.com/media/0b0e5b_902d173945d14ff787916c660ebe6053~mv2.png" alt="Creatividad de La historia de Leo" decoding="async" loading="lazy"><span class="library-play">▶</span></div>
         <div class="library-card-copy"><span>NTT DATA · TEAMING · REEL</span><h3>La historia de Leo</h3><p>61.930 visualizaciones · 2.589 interacciones · 100 seguidores · +100 donantes</p><b>VER CONTENIDO ↗</b></div>
       </a>
       <a class="library-card library-media" data-category="audiovisual" href="https://www.instagram.com/reels/DZdHhw4gid4/" target="_blank" rel="noopener noreferrer">
-        <div class="library-image"><img src="https://static.wixstatic.com/media/0b0e5b_8c9d499294b34638a6ab00eed480f618~mv2.png" alt="Creatividad de Historias que cambian vidas" loading="lazy"><span class="library-play">▶</span></div>
+        <div class="library-image"><img src="https://static.wixstatic.com/media/0b0e5b_8c9d499294b34638a6ab00eed480f618~mv2.png" alt="Creatividad de Historias que cambian vidas" decoding="async" loading="lazy"><span class="library-play">▶</span></div>
         <div class="library-card-copy"><span>NTT DATA · TEAMING · REEL</span><h3>Historias que cambian vidas</h3><p>102.066 visualizaciones · 5.658 interacciones · 185 seguidores</p><b>VER CONTENIDO ↗</b></div>
       </a>
       <article class="library-card library-media" data-category="audiovisual">
-        <div class="library-image"><img src="https://static.wixstatic.com/media/0b0e5b_2a6ea7edef714451a557a0823a5d4649~mv2.png" alt="Pieza audiovisual Descúbrelo mañana" loading="lazy"></div>
+        <div class="library-image"><img src="https://static.wixstatic.com/media/0b0e5b_2a6ea7edef714451a557a0823a5d4649~mv2.png" alt="Pieza audiovisual Descúbrelo mañana" decoding="async" loading="lazy"></div>
         <div class="library-card-copy"><span>NTT DATA · TEAMING · CAMPAÑA</span><h3>Descúbrelo mañana</h3><p>Pieza de comunicación y contenido para redes sociales.</p><b>PIEZA DE CAMPAÑA</b></div>
       </article>
       <article class="library-card library-media" data-category="audiovisual">
-        <div class="library-image"><img src="https://static.wixstatic.com/media/0b0e5b_cf97463ed4f54dfdb3146ad65376bb95~mv2.png" alt="Pieza Juntos cambiamos vidas" loading="lazy"></div>
+        <div class="library-image"><img src="https://static.wixstatic.com/media/0b0e5b_cf97463ed4f54dfdb3146ad65376bb95~mv2.png" alt="Pieza Juntos cambiamos vidas" decoding="async" loading="lazy"></div>
         <div class="library-card-copy"><span>NTT DATA · TEAMING · CAMPAÑA</span><h3>Juntos cambiamos vidas</h3><p>Pieza de comunicación vinculada a las iniciativas de Teaming.</p><b>PIEZA DE CAMPAÑA</b></div>
       </article>
       <article class="library-card library-media" data-category="audiovisual">
-        <div class="library-image"><img src="https://static.wixstatic.com/media/0b0e5b_fcdd7fad4ed142fa9a67d168fbaebddb~mv2.png" alt="Contenido audiovisual de Teaming" loading="lazy"></div>
+        <div class="library-image"><img src="https://static.wixstatic.com/media/0b0e5b_fcdd7fad4ed142fa9a67d168fbaebddb~mv2.png" alt="Contenido audiovisual de Teaming" decoding="async" loading="lazy"></div>
         <div class="library-card-copy"><span>NTT DATA · TEAMING · AUDIOVISUAL</span><h3>Contenido audiovisual de Teaming</h3><p>Otra de las piezas desarrolladas para los canales digitales.</p><b>PIEZA AUDIOVISUAL</b></div>
       </article>
       <a class="library-card library-media" data-category="audiovisual" href="https://www.instagram.com/reel/DaiGgvribOA/?utm_source=ig_web_copy_link&evlk=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==" target="_blank" rel="noopener noreferrer">
-        <div class="library-image"><img src="https://static.wixstatic.com/media/0b0e5b_6527240e5b3e4b38b77823d40e5dac53~mv2.jpg" alt="Pieza audiovisual de Teaming 1" loading="lazy"><span class="library-play">▶</span></div>
+        <div class="library-image"><img src="https://static.wixstatic.com/media/0b0e5b_6527240e5b3e4b38b77823d40e5dac53~mv2.jpg" alt="Pieza audiovisual de Teaming 1" decoding="async" loading="lazy"><span class="library-play">▶</span></div>
         <div class="library-card-copy"><span>NTT DATA · TEAMING · REEL</span><h3>Crow, en busca de un hogar</h3><p>Pieza audiovisual y contenido para redes sociales.</p><b>VER CONTENIDO ↗</b></div>
       </a>
       <a class="library-card library-media" data-category="audiovisual" href="https://www.instagram.com/reel/Db8O1q5Cpeh/?utm_source=ig_web_copy_link&avpt=MzRlODBiNWFlZA==" target="_blank" rel="noopener noreferrer">
-        <div class="library-image"><img src="https://static.wixstatic.com/media/0b0e5b_00c3cd5179484de291668348b1f2d218~mv2.jpg" alt="Pieza audiovisual de Teaming 2" loading="lazy"><span class="library-play">▶</span></div>
+        <div class="library-image"><img src="https://static.wixstatic.com/media/0b0e5b_00c3cd5179484de291668348b1f2d218~mv2.jpg" alt="Pieza audiovisual de Teaming 2" decoding="async" loading="lazy"><span class="library-play">▶</span></div>
         <div class="library-card-copy"><span>NTT DATA · TEAMING · REEL</span><h3>Cuidados que cambian vidas</h3><p>Pieza audiovisual y contenido para redes sociales.</p><b>VER CONTENIDO ↗</b></div>
       </a>
       <a class="library-card library-media" data-category="audiovisual" href="https://www.instagram.com/reel/DeSAay7gnJP/?utm_source=ig_web_copy_link&bqrl=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==" target="_blank" rel="noopener noreferrer">
-        <div class="library-image"><img src="https://static.wixstatic.com/media/0b0e5b_4ac8d270177141519c5539854afeda07~mv2.jpg" alt="Pieza audiovisual de Teaming 3" loading="lazy"><span class="library-play">▶</span></div>
+        <div class="library-image"><img src="https://static.wixstatic.com/media/0b0e5b_4ac8d270177141519c5539854afeda07~mv2.jpg" alt="Pieza audiovisual de Teaming 3" decoding="async" loading="lazy"><span class="library-play">▶</span></div>
         <div class="library-card-copy"><span>NTT DATA · TEAMING · REEL</span><h3>El caso Arcoíris</h3><p>Pieza audiovisual y contenido para redes sociales.</p><b>VER CONTENIDO ↗</b></div>
       </a>
       <a class="library-card library-media" data-category="audiovisual" href="https://www.instagram.com/reel/DakrmcQjlKc/?utm_source=ig_web_copy_link&cnvx=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==" target="_blank" rel="noopener noreferrer">
-        <div class="library-image"><img src="https://static.wixstatic.com/media/0b0e5b_f36bf89de864460c8bee25eb8e301f4b~mv2.jpg" alt="Pieza audiovisual de Teaming 4" loading="lazy"><span class="library-play">▶</span></div>
+        <div class="library-image"><img src="https://static.wixstatic.com/media/0b0e5b_f36bf89de864460c8bee25eb8e301f4b~mv2.jpg" alt="Pieza audiovisual de Teaming 4" decoding="async" loading="lazy"><span class="library-play">▶</span></div>
         <div class="library-card-copy"><span>NTT DATA · TEAMING · REEL</span><h3>La importancia de una biblioteca</h3><p>Pieza audiovisual y contenido para redes sociales.</p><b>VER CONTENIDO ↗</b></div>
       </a>
       <a class="library-card library-media" data-category="audiovisual" href="https://www.instagram.com/reel/DZvM6CRE1br/?utm_source=ig_web_copy_link&hvrq=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==" target="_blank" rel="noopener noreferrer">
-        <div class="library-image"><img src="https://static.wixstatic.com/media/0b0e5b_1c7baa845c94456ea215fb023d16ccf3~mv2.png" alt="Jorge suma logros con Teaming" loading="lazy"><span class="library-play">▶</span></div>
+        <div class="library-image"><img src="https://static.wixstatic.com/media/0b0e5b_1c7baa845c94456ea215fb023d16ccf3~mv2.png" alt="Jorge suma logros con Teaming" decoding="async" loading="lazy"><span class="library-play">▶</span></div>
         <div class="library-card-copy"><span>NTT DATA · TEAMING · REEL</span><h3>Jorge sigue sumando logros</h3><p>Pieza audiovisual y contenido para redes sociales.</p><b>VER CONTENIDO ↗</b></div>
       </a>
       <a class="library-card library-media" data-category="audiovisual" href="https://www.instagram.com/reel/DYwzvhpDw2r/?utm_source=ig_web_copy_link&bqrl=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==" target="_blank" rel="noopener noreferrer">
-        <div class="library-image"><img src="https://static.wixstatic.com/media/0b0e5b_f1d333ec74fd4e559037d04361e9f64a~mv2.png" alt="Historia solidaria de Mateo" loading="lazy"><span class="library-play">▶</span></div>
+        <div class="library-image"><img src="https://static.wixstatic.com/media/0b0e5b_f1d333ec74fd4e559037d04361e9f64a~mv2.png" alt="Historia solidaria de Mateo" decoding="async" loading="lazy"><span class="library-play">▶</span></div>
         <div class="library-card-copy"><span>NTT DATA · TEAMING · REEL</span><h3>La historia de Mateo</h3><p>Pieza audiovisual y contenido para redes sociales.</p><b>VER CONTENIDO ↗</b></div>
       </a>
       <a class="library-card library-media" data-category="web" href="https://nesi.es/" target="_blank" rel="noopener noreferrer">
-        <div class="library-image library-web-image"><img src="https://static.wixstatic.com/media/0b0e5b_cb25629f716d49feacb6e3e9fda38d9b~mv2.png" alt="Mockup de ordenador con la web de Foro NESI" loading="lazy"></div>
+        <div class="library-image library-web-image"><img src="https://static.wixstatic.com/media/0b0e5b_cb25629f716d49feacb6e3e9fda38d9b~mv2.png" alt="Mockup de ordenador con la web de Foro NESI" decoding="async" loading="lazy"></div>
         <div class="library-card-copy"><span>FORO NESI · GESTIÓN WEB</span><h3>Gestión y actualización web</h3><p>Actualización visual y de contenidos en WordPress.</p><b>VISITAR WEB ↗</b></div>
       </a>
       <a class="library-card library-media" data-category="web email campanas" href="https://ia-espana.org/" target="_blank" rel="noopener noreferrer">
-        <div class="library-image library-web-image"><img src="https://static.wixstatic.com/media/0b0e5b_43be39bdc6984c35bdd6cd9474ccbb50~mv2.png" alt="Mockup de boletín de Insights & Analytics España" loading="lazy"></div>
+        <div class="library-image library-web-image"><img src="https://static.wixstatic.com/media/0b0e5b_43be39bdc6984c35bdd6cd9474ccbb50~mv2.png" alt="Mockup de boletín de Insights & Analytics España" decoding="async" loading="lazy"></div>
         <div class="library-card-copy"><span>I+A · WEB Y EMAIL</span><h3>Insights &amp; Analytics España</h3><p>Gestión de contenidos web y materiales de comunicación de la asociación.</p><b>VISITAR WEB ↗</b></div>
       </a>
       <article class="library-card library-media" data-category="eventos">
@@ -2264,12 +2669,12 @@ document.addEventListener('DOMContentLoaded',()=>{
  <div class="contact-inner">
   <div class="contact-copy"><span class="contact-eyebrow">¿LO HACEMOS REALIDAD?</span><h2>¿Tienes un proyecto<br>en mente?</h2><h3>¡Hablemos!</h3><p>Si tienes una idea, una propuesta o simplemente quieres saludar, estaré encantada de escucharte.</p>
    <div class="contact-links">
-    <a href="tel:+34638957738"><img src="https://static.wixstatic.com/media/0b0e5b_70d8ccaac08a4d3a92599cad1c6a9793~mv2.png" alt="">+34 638 957 738</a>
-    <a href="https://www.linkedin.com/in/leire-arizaleta-gonzález06/" target="_blank" rel="noopener"><img src="https://static.wixstatic.com/media/0b0e5b_24012fbc9ac248f7aab4376591f8936c~mv2.png" alt="">LinkedIn</a>
-    <a href="mailto:leireag2001@gmail.com"><img src="https://static.wixstatic.com/media/0b0e5b_9baab851c0a5416cae538dedf66d088e~mv2.png" alt="">leireag2001@gmail.com</a>
+    <a href="tel:+34638957738"><img src="https://static.wixstatic.com/media/0b0e5b_70d8ccaac08a4d3a92599cad1c6a9793~mv2.png" alt="" decoding="async" loading="lazy">+34 638 957 738</a>
+    <a href="https://www.linkedin.com/in/leire-arizaleta-gonzález06/" target="_blank" rel="noopener"><img src="https://static.wixstatic.com/media/0b0e5b_24012fbc9ac248f7aab4376591f8936c~mv2.png" alt="" decoding="async" loading="lazy">LinkedIn</a>
+    <a href="mailto:leireag2001@gmail.com"><img src="https://static.wixstatic.com/media/0b0e5b_9baab851c0a5416cae538dedf66d088e~mv2.png" alt="" decoding="async" loading="lazy">leireag2001@gmail.com</a>
    </div>
   </div>
-  <div class="contact-art"><img src="https://static.wixstatic.com/media/0b0e5b_668820a396114924bb537b4310bc9fed~mv2.png" alt="Ilustración decorativa"><div class="contact-stamp">ABIERTA A NUEVOS<br>PROYECTOS</div><p>Una buena idea empieza hablando.</p></div>
+  <div class="contact-art"><img src="https://static.wixstatic.com/media/0b0e5b_668820a396114924bb537b4310bc9fed~mv2.png" alt="Ilustración decorativa" decoding="async" loading="lazy"><div class="contact-stamp">ABIERTA A NUEVOS<br>PROYECTOS</div><p>Una buena idea empieza hablando.</p></div>
  </div>
  <footer class="contact-footer"><strong>LEIRE ARIZALETA</strong><span>COMUNICACIÓN · MARKETING · CREATIVIDAD</span></footer>
 </section>
@@ -3155,21 +3560,58 @@ body.main-web-open #mainWebDetail{display:block!important}
       <button class="av-arrow av-prev" type="button" aria-label="Contenido anterior">←</button>
       <div class="av-carousel" aria-label="Carrusel de contenidos audiovisuales">
         <article class="av-card" data-index="0" data-url="https://www.instagram.com/reels/Db6TAwOCN2g/">
-          <div class="av-card-image"><img src="https://static.wixstatic.com/media/0b0e5b_f0c71d31ff9446469da7540f34b9cff7~mv2.png" alt="Más investigación, más vida"></div>
+          <div class="av-card-image"><img src="https://static.wixstatic.com/media/0b0e5b_f0c71d31ff9446469da7540f34b9cff7~mv2.png" alt="Más investigación, más vida" decoding="async" loading="lazy"></div>
           <div class="av-card-copy"><span class="av-card-kicker">CAMPAÑA · TEAMING</span><h3>Más investigación, más vida</h3><p>Una campaña para dar visibilidad a la investigación.</p><div class="av-metrics"><div><strong>42.892</strong><span>visualizaciones</span></div><div><strong>2.267</strong><span>interacciones</span></div><div><strong>84</strong><span>nuevos seguidores</span></div></div><span class="av-watch">VER REEL EN INSTAGRAM ↗</span></div>
         </article>
         <article class="av-card" data-index="1" data-url="https://www.instagram.com/reels/DdRhZnwoKp4/">
-          <div class="av-card-image"><img src="https://static.wixstatic.com/media/0b0e5b_902d173945d14ff787916c660ebe6053~mv2.png" alt="La historia de Leo"></div>
+          <div class="av-card-image"><img src="https://static.wixstatic.com/media/0b0e5b_902d173945d14ff787916c660ebe6053~mv2.png" alt="La historia de Leo" decoding="async" loading="lazy"></div>
           <div class="av-card-copy"><span class="av-card-kicker">HISTORIA · TEAMING</span><h3>La historia de Leo</h3><p>Un niño que nunca deja de sonreír.</p><div class="av-metrics"><div><strong>61.930</strong><span>visualizaciones</span></div><div><strong>2.589</strong><span>interacciones</span></div><div><strong>100</strong><span>nuevos seguidores</span></div><div><strong>+100</strong><span>nuevos donantes</span></div></div><span class="av-watch">VER REEL EN INSTAGRAM ↗</span></div>
         </article>
         <article class="av-card" data-index="2" data-url="https://www.instagram.com/reels/DZdHhw4gid4/">
-          <div class="av-card-image"><img src="https://static.wixstatic.com/media/0b0e5b_8c9d499294b34638a6ab00eed480f618~mv2.png" alt="Historias que cambian vidas"></div>
+          <div class="av-card-image"><img src="https://static.wixstatic.com/media/0b0e5b_8c9d499294b34638a6ab00eed480f618~mv2.png" alt="Historias que cambian vidas" decoding="async" loading="lazy"></div>
           <div class="av-card-copy"><span class="av-card-kicker">CAMPAÑA · TEAMING</span><h3>Historias que cambian vidas</h3><p>Una historia solidaria para acercar la causa a nuevas audiencias.</p><div class="av-metrics"><div><strong>102.066</strong><span>visualizaciones</span></div><div><strong>5.658</strong><span>interacciones</span></div><div><strong>185</strong><span>nuevos seguidores</span></div></div><span class="av-watch">VER REEL EN INSTAGRAM ↗</span></div>
+        </article>
+
+        <article class="av-card" data-index="3" data-url="https://www.instagram.com/reels/DdlhoxvDm3P/">
+          <div class="av-card-image"><img src="https://static.wixstatic.com/media/0b0e5b_2a6ea7edef714451a557a0823a5d4649~mv2.png" alt="Descúbrelo mañana" decoding="async" loading="lazy"></div>
+          <div class="av-card-copy"><span class="av-card-kicker">PIEZA AUDIOVISUAL · TEAMING</span><h3>Descúbrelo mañana</h3><p>Una pieza de comunicación para generar expectación.</p><span class="av-watch">VER REEL EN INSTAGRAM ↗</span></div>
+        </article>
+        <article class="av-card" data-index="4" data-url="https://www.instagram.com/reels/Dd4d3OdDZd8/">
+          <div class="av-card-image"><img src="https://static.wixstatic.com/media/0b0e5b_cf97463ed4f54dfdb3146ad65376bb95~mv2.png" alt="Juntos cambiamos vidas" decoding="async" loading="lazy"></div>
+          <div class="av-card-copy"><span class="av-card-kicker">PIEZA AUDIOVISUAL · TEAMING</span><h3>Juntos cambiamos vidas</h3><p>Comunicación del propósito y los valores de Teaming.</p><span class="av-watch">VER REEL EN INSTAGRAM ↗</span></div>
+        </article>
+        <article class="av-card" data-index="5" data-url="https://www.instagram.com/reels/DdrW6SQjLs8/">
+          <div class="av-card-image"><img src="https://static.wixstatic.com/media/0b0e5b_fcdd7fad4ed142fa9a67d168fbaebddb~mv2.png" alt="Teaming en redes" decoding="async" loading="lazy"></div>
+          <div class="av-card-copy"><span class="av-card-kicker">PIEZA AUDIOVISUAL · TEAMING</span><h3>Teaming en redes</h3><p>Contenidos audiovisuales para acercar la iniciativa a nuevas audiencias.</p><span class="av-watch">VER REEL EN INSTAGRAM ↗</span></div>
+        </article>
+        <article class="av-card" data-index="6" data-url="https://www.instagram.com/reel/DaiGgvribOA/?utm_source=ig_web_copy_link&amp;evlk=MzRlODBiNWFlZA==&amp;avpt=MzRlODBiNWFlZA==">
+          <div class="av-card-image"><img src="https://static.wixstatic.com/media/0b0e5b_6527240e5b3e4b38b77823d40e5dac53~mv2.jpg" alt="Crow, en busca de un hogar" decoding="async" loading="lazy"></div>
+          <div class="av-card-copy"><span class="av-card-kicker">REEL · TEAMING</span><h3>Crow, en busca de un hogar</h3><p>Pieza audiovisual y contenido para redes sociales.</p><span class="av-watch">VER REEL EN INSTAGRAM ↗</span></div>
+        </article>
+        <article class="av-card" data-index="7" data-url="https://www.instagram.com/reel/Db8O1q5Cpeh/?utm_source=ig_web_copy_link&amp;avpt=MzRlODBiNWFlZA==">
+          <div class="av-card-image"><img src="https://static.wixstatic.com/media/0b0e5b_00c3cd5179484de291668348b1f2d218~mv2.jpg" alt="Cuidados que cambian vidas" decoding="async" loading="lazy"></div>
+          <div class="av-card-copy"><span class="av-card-kicker">REEL · TEAMING</span><h3>Cuidados que cambian vidas</h3><p>Pieza audiovisual y contenido para redes sociales.</p><span class="av-watch">VER REEL EN INSTAGRAM ↗</span></div>
+        </article>
+        <article class="av-card" data-index="8" data-url="https://www.instagram.com/reel/DeSAay7gnJP/?utm_source=ig_web_copy_link&amp;bqrl=MzRlODBiNWFlZA==&amp;avpt=MzRlODBiNWFlZA==">
+          <div class="av-card-image"><img src="https://static.wixstatic.com/media/0b0e5b_4ac8d270177141519c5539854afeda07~mv2.jpg" alt="El caso Arcoíris" decoding="async" loading="lazy"></div>
+          <div class="av-card-copy"><span class="av-card-kicker">REEL · TEAMING</span><h3>El caso Arcoíris</h3><p>Pieza audiovisual y contenido para redes sociales.</p><span class="av-watch">VER REEL EN INSTAGRAM ↗</span></div>
+        </article>
+        <article class="av-card" data-index="9" data-url="https://www.instagram.com/reel/DakrmcQjlKc/?utm_source=ig_web_copy_link&amp;cnvx=MzRlODBiNWFlZA==&amp;avpt=MzRlODBiNWFlZA==">
+          <div class="av-card-image"><img src="https://static.wixstatic.com/media/0b0e5b_f36bf89de864460c8bee25eb8e301f4b~mv2.jpg" alt="La importancia de una biblioteca" decoding="async" loading="lazy"></div>
+          <div class="av-card-copy"><span class="av-card-kicker">REEL · TEAMING</span><h3>La importancia de una biblioteca</h3><p>Pieza audiovisual y contenido para redes sociales.</p><span class="av-watch">VER REEL EN INSTAGRAM ↗</span></div>
+        </article>
+        <article class="av-card" data-index="10" data-url="https://www.instagram.com/reel/DZvM6CRE1br/?utm_source=ig_web_copy_link&amp;hvrq=MzRlODBiNWFlZA==&amp;avpt=MzRlODBiNWFlZA==">
+          <div class="av-card-image"><img src="https://static.wixstatic.com/media/0b0e5b_1c7baa845c94456ea215fb023d16ccf3~mv2.png" alt="Jorge sigue sumando logros" decoding="async" loading="lazy"></div>
+          <div class="av-card-copy"><span class="av-card-kicker">REEL · TEAMING</span><h3>Jorge sigue sumando logros</h3><p>Pieza audiovisual y contenido para redes sociales.</p><span class="av-watch">VER REEL EN INSTAGRAM ↗</span></div>
+        </article>
+        <article class="av-card" data-index="11" data-url="https://www.instagram.com/reel/DYwzvhpDw2r/?utm_source=ig_web_copy_link&amp;bqrl=MzRlODBiNWFlZA==&amp;avpt=MzRlODBiNWFlZA==">
+          <div class="av-card-image"><img src="https://static.wixstatic.com/media/0b0e5b_f1d333ec74fd4e559037d04361e9f64a~mv2.png" alt="La historia de Mateo" decoding="async" loading="lazy"></div>
+          <div class="av-card-copy"><span class="av-card-kicker">REEL · TEAMING</span><h3>La historia de Mateo</h3><p>Pieza audiovisual y contenido para redes sociales.</p><span class="av-watch">VER REEL EN INSTAGRAM ↗</span></div>
         </article>
       </div>
       <button class="av-arrow av-next" type="button" aria-label="Siguiente contenido">→</button>
     </div>
-    <div class="av-dots" aria-label="Seleccionar contenido"><button type="button" aria-label="Ver primer contenido"></button><button type="button" aria-label="Ver segundo contenido"></button><button type="button" aria-label="Ver tercer contenido"></button></div>
+    <div class="av-dots" aria-label="Seleccionar contenido"></div>
   </section>
   <footer class="av-footer"><span>IDEAS QUE SE CONVIERTEN EN HISTORIAS</span><button class="av-back" type="button">← VOLVER A MIS ÁREAS DE TRABAJO</button></footer>
 </section>
@@ -3216,6 +3658,16 @@ body.audiovisual-open #audiovisualDetail{display:block!important}
 @media(max-width:760px){#audiovisualDetail .av-topbar{align-items:flex-start;flex-direction:column}#audiovisualDetail .av-hero{padding:48px 22px}#audiovisualDetail .av-showcase{padding:42px 12px 65px}#audiovisualDetail .av-carousel-wrap{grid-template-columns:28px minmax(0,1fr) 28px;gap:4px}#audiovisualDetail .av-carousel{gap:7px}#audiovisualDetail .av-card{padding:8px;border-radius:15px}#audiovisualDetail .av-card.is-center{flex-basis:56%;width:56%}#audiovisualDetail .av-card.is-side{flex-basis:22%;width:22%;padding:5px;opacity:.5}#audiovisualDetail .av-card-image{height:190px}#audiovisualDetail .av-card h3{font-size:17px}#audiovisualDetail .av-card p{font-size:9px}#audiovisualDetail .av-metrics{gap:8px}#audiovisualDetail .av-metrics strong{font-size:16px}#audiovisualDetail .av-metrics span{font-size:7px}#audiovisualDetail .av-card.is-side .av-card-copy{display:none}#audiovisualDetail .av-footer{flex-direction:column;align-items:flex-start}}
 @media(max-width:420px){#audiovisualDetail .av-card-image{height:150px}#audiovisualDetail .av-card.is-center{flex-basis:64%;width:64%}#audiovisualDetail .av-card.is-side{flex-basis:18%;width:18%}#audiovisualDetail .av-arrow{width:27px;height:27px;font-size:16px}}
 @media(prefers-reduced-motion:reduce){#audiovisualDetail .av-card,#audiovisualDetail .av-arrow{transition:none}}
+
+/* Carrusel audiovisual ampliado: mantener completas las creatividades verticales. */
+#audiovisualDetail .av-card-image{height:250px;background:rgba(215,230,240,.42)}
+#audiovisualDetail .av-card-image img{object-fit:contain}
+#audiovisualDetail .av-card:not(.is-center){pointer-events:auto}
+#audiovisualDetail .av-card[aria-hidden="true"]{visibility:hidden}
+@media(max-width:760px){
+  #audiovisualDetail .av-card-image{height:210px}
+  #audiovisualDetail .av-card.is-side .av-card-image{height:115px}
+}
 </style>
 <script id="audiovisual-folder-navigation-v51">
 (()=>{
@@ -3223,12 +3675,25 @@ body.audiovisual-open #audiovisualDetail{display:block!important}
  const close=()=>{document.body.classList.remove('audiovisual-open');folder.classList.remove('is-visible');folder.setAttribute('aria-hidden','true');document.querySelector('#que-hago').scrollIntoView({behavior:'smooth'});};
  const open=()=>{document.body.classList.add('audiovisual-open');folder.classList.add('is-visible');folder.setAttribute('aria-hidden','false');window.scrollTo({top:0,behavior:'instant'});};
  trigger.addEventListener('click',open);trigger.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}});folder.querySelectorAll('.av-back').forEach(b=>b.addEventListener('click',close));
- const cards=[...folder.querySelectorAll('.av-card')],dots=[...folder.querySelectorAll('.av-dots button')],prev=folder.querySelector('.av-prev'),next=folder.querySelector('.av-next'),track=folder.querySelector('.av-carousel');let index=1,startX=0;
- function paint(){cards.forEach((card,i)=>{card.classList.toggle('is-center',i===index);card.classList.toggle('is-side',i!==index);card.style.order=String(i===(index+2)%3?0:(i===index?1:2));});dots.forEach((d,i)=>d.classList.toggle('active',i===index));}
- function move(dir){index=(index+dir+3)%3;paint();}
+ const cards=[...folder.querySelectorAll('.av-card')],dotsWrap=folder.querySelector('.av-dots'),prev=folder.querySelector('.av-prev'),next=folder.querySelector('.av-next'),track=folder.querySelector('.av-carousel');let index=1,startX=0;
+ dotsWrap.innerHTML=cards.map((card,i)=>`<button type="button" aria-label="Ver contenido ${i+1}"></button>`).join('');
+ const dots=[...dotsWrap.querySelectorAll('button')],total=cards.length;
+ function paint(){
+   const left=(index-1+total)%total,right=(index+1)%total;
+   cards.forEach((card,i)=>{
+     const center=i===index,side=i===left||i===right;
+     card.classList.toggle('is-center',center);
+     card.classList.toggle('is-side',side);
+     card.style.order=String(i===left?0:(center?1:(i===right?2:3+i)));
+     card.setAttribute('aria-hidden',String(!center&&!side));
+   });
+   dots.forEach((d,i)=>{d.classList.toggle('active',i===index);d.setAttribute('aria-current',i===index?'true':'false');});
+ }
+ function move(dir){index=(index+dir+total)%total;paint();}
  prev.addEventListener('click',()=>move(-1));next.addEventListener('click',()=>move(1));dots.forEach((d,i)=>d.addEventListener('click',()=>{index=i;paint();}));
  track.addEventListener('touchstart',e=>{startX=e.touches[0].clientX},{passive:true});track.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-startX;if(Math.abs(dx)>35)move(dx<0?1:-1)},{passive:true});
- cards.forEach(card=>card.addEventListener('click',e=>{if(!card.classList.contains('is-center')){index=Number(card.dataset.index);paint();return;}window.open(card.dataset.url,'_blank','noopener');}));paint();
+ cards.forEach(card=>card.addEventListener('click',()=>{if(!card.classList.contains('is-center')){index=Number(card.dataset.index);paint();return;}const url=card.dataset.url;if(url)window.open(url,'_blank','noopener,noreferrer');}));
+ paint();
 })();
 </script>
 
