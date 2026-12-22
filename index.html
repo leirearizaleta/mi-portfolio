@@ -3356,8 +3356,8 @@ body.audiovisual-open #audiovisualDetail{display:block!important}
     <span class="welcome-kicker">UN RECORRIDO POR MI TRABAJO</span>
     <h2 id="welcomeTitle">¡Hola, bienvenido/a a mi <em>portfolio!</em></h2>
     <p id="welcomeDescription">Soy Leire y en este portfolio encontrarás una selección de proyectos y trabajos que he desarrollado a lo largo de mi trayectoria profesional.</p>
-    <p>Puedes explorarlo de dos maneras: a través de <strong>Mis áreas de trabajo</strong>, donde encontrarás ejemplos organizados por disciplinas, o recorriendo <strong>Mi experiencia</strong>, para descubrir lo que he hecho en cada empresa y con cada cliente.</p>
-    <p class="welcome-recommendation">Mi recomendación es que empieces por los proyectos: así podrás conocer mejor cada experiencia, el trabajo que hay detrás y sus resultados.</p>
+    <p>Te invito a empezar por los <strong>proyectos</strong>, para descubrir con más detalle el trabajo que he desarrollado en cada empresa y con cada cliente. También puedes explorar <strong>Mis áreas de trabajo</strong>, donde encontrarás ejemplos organizados por disciplinas.</p>
+    <p>Este portfolio está todavía en proceso de creación, por lo que es posible que encuentres algunos apartados en desarrollo. Iré completándolo y actualizándolo poco a poco.</p>
     <button class="welcome-cta" type="button">¡Vamos allá! <span aria-hidden="true">→</span></button>
     <span class="welcome-decoration" aria-hidden="true">✳</span>
   </section>
@@ -3374,7 +3374,6 @@ body.audiovisual-open #audiovisualDetail{display:block!important}
 .welcome-modal h2 em{color:#c78294;font-style:italic}
 .welcome-modal p{position:relative;z-index:1;margin:0 0 14px;color:#766970;font:400 13px/1.85 Futura,"Century Gothic",sans-serif}
 .welcome-modal p strong{color:#594b51;font-weight:700}
-.welcome-modal .welcome-recommendation{padding:13px 16px;margin:18px 0 22px;border-left:2px solid #c78294;background:rgba(255,255,255,.55);border-radius:0 12px 12px 0}
 .welcome-cta{position:relative;z-index:1;display:inline-flex;align-items:center;gap:22px;padding:12px 23px;border:0;border-radius:30px;background:#c78294;color:white;font:700 11px Futura,"Century Gothic",sans-serif;letter-spacing:1px;cursor:pointer;transition:transform .2s,background .2s}
 .welcome-cta:hover{background:#b96f84;transform:translateY(-2px)}
 .welcome-cta span{font-size:17px;line-height:10px}
@@ -3705,5 +3704,21 @@ document.addEventListener('DOMContentLoaded',()=>{
 }
 @media (prefers-reduced-motion: reduce) {
   #portfolioExperience #iaClientDetail::before {background-attachment:initial}
+}
+
+/* v85: separador horizontal alineado exactamente con el final del bloque de foto */
+.hero-section{border-bottom:0 !important;}
+.hero-visual{position:relative !important;}
+.hero-visual::after{
+  content:"";
+  position:absolute;
+  left:-100vw;
+  right:-100vw;
+  bottom:0;
+  border-bottom:1px solid rgba(199,130,148,.42);
+  pointer-events:none;
+}
+@media(max-width:700px){
+  .hero-visual::after{bottom:0;}
 }
 </style>
