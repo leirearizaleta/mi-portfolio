@@ -3356,8 +3356,8 @@ body.audiovisual-open #audiovisualDetail{display:block!important}
     <span class="welcome-kicker">UN RECORRIDO POR MI TRABAJO</span>
     <h2 id="welcomeTitle">¡Hola, bienvenido/a a mi <em>portfolio!</em></h2>
     <p id="welcomeDescription">Soy Leire y en este portfolio encontrarás una selección de proyectos y trabajos que he desarrollado a lo largo de mi trayectoria profesional.</p>
-    <p>Te invito a empezar por los <strong>proyectos</strong>, para descubrir con más detalle el trabajo que he desarrollado en cada empresa y con cada cliente. También puedes explorar <strong>Mis áreas de trabajo</strong>, donde encontrarás ejemplos organizados por disciplinas.</p>
-    <p>Este portfolio está todavía en proceso de creación, por lo que es posible que encuentres algunos apartados en desarrollo. Iré completándolo y actualizándolo poco a poco.</p>
+    <p>Puedes explorarlo de dos maneras: a través de <strong>Mis áreas de trabajo</strong>, donde encontrarás ejemplos organizados por disciplinas, o recorriendo <strong>Mi experiencia</strong>, para descubrir lo que he hecho en cada empresa y con cada cliente.</p>
+    <p class="welcome-recommendation">Este portfolio está todavía en proceso de creación, por lo que es posible que encuentres algunos apartados en desarrollo. Iré completándolo y actualizándolo poco a poco.</p>
     <button class="welcome-cta" type="button">¡Vamos allá! <span aria-hidden="true">→</span></button>
     <span class="welcome-decoration" aria-hidden="true">✳</span>
   </section>
@@ -3374,6 +3374,7 @@ body.audiovisual-open #audiovisualDetail{display:block!important}
 .welcome-modal h2 em{color:#c78294;font-style:italic}
 .welcome-modal p{position:relative;z-index:1;margin:0 0 14px;color:#766970;font:400 13px/1.85 Futura,"Century Gothic",sans-serif}
 .welcome-modal p strong{color:#594b51;font-weight:700}
+.welcome-modal .welcome-recommendation{padding:13px 16px;margin:18px 0 22px;border-left:2px solid #c78294;background:rgba(255,255,255,.55);border-radius:0 12px 12px 0}
 .welcome-cta{position:relative;z-index:1;display:inline-flex;align-items:center;gap:22px;padding:12px 23px;border:0;border-radius:30px;background:#c78294;color:white;font:700 11px Futura,"Century Gothic",sans-serif;letter-spacing:1px;cursor:pointer;transition:transform .2s,background .2s}
 .welcome-cta:hover{background:#b96f84;transform:translateY(-2px)}
 .welcome-cta span{font-size:17px;line-height:10px}
@@ -3383,24 +3384,28 @@ body.audiovisual-open #audiovisualDetail{display:block!important}
 </style>
 <script id="welcome-popup-script-v57">
 (()=>{
-  const overlay=document.getElementById('welcomeOverlay');
-  if(!overlay)return;
-  const key='leirePortfolioWelcomeDismissed_v2';
-  let dismissed=false;
-  try{dismissed=localStorage.getItem(key)==='yes';}catch(e){}
-  if(dismissed)return;
-  const close=()=>{
-    overlay.classList.remove('is-visible');
-    overlay.setAttribute('aria-hidden','true');
-    document.body.classList.remove('welcome-open');
-    try{localStorage.setItem(key,'yes');}catch(e){}
+  const init=()=>{
+    const overlay=document.getElementById('welcomeOverlay');
+    if(!overlay)return;
+    const key='leirePortfolioWelcomeDismissed_v3';
+    let dismissed=false;
+    try{dismissed=localStorage.getItem(key)==='yes';}catch(e){}
+    if(dismissed)return;
+    const close=()=>{
+      overlay.classList.remove('is-visible');
+      overlay.setAttribute('aria-hidden','true');
+      document.body.classList.remove('welcome-open');
+      try{localStorage.setItem(key,'yes');}catch(e){}
+    };
+    overlay.querySelectorAll('.welcome-close,.welcome-cta').forEach(button=>button.addEventListener('click',close));
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&overlay.classList.contains('is-visible'))close();});
+    document.body.classList.add('welcome-open');
+    requestAnimationFrame(()=>{overlay.classList.add('is-visible');overlay.setAttribute('aria-hidden','false');});
+    const firstButton=overlay.querySelector('.welcome-close');
+    if(firstButton)firstButton.focus({preventScroll:true});
   };
-  overlay.querySelectorAll('.welcome-close,.welcome-cta').forEach(button=>button.addEventListener('click',close));
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&overlay.classList.contains('is-visible'))close();});
-  document.body.classList.add('welcome-open');
-  requestAnimationFrame(()=>{overlay.classList.add('is-visible');overlay.setAttribute('aria-hidden','false');});
-  const firstButton=overlay.querySelector('.welcome-close');
-  if(firstButton)firstButton.focus({preventScroll:true});
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});
+  else init();
 })();
 </script>
 
